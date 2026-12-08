@@ -1,7 +1,9 @@
 # 기계가 아닙니다 (album)
 
 김관호의 앨범 작업 폴더. 신스가 섞인 슈게이즈/드림팝, 기계적인 것을 아날로그 음악으로 다룬다.
-음원(wav·mp3·m4a)과 GarageBand 프로젝트(.band)는 용량 때문에 이 저장소에 없다. 문서, 가사, MIDI, 악보, 스크립트, 대화 기록만 있다.
+음원(wav·mp3·m4a)은 Git LFS로 올라가 있다. GarageBand 프로젝트(.band)와 Suno에서 받은 zip 원본은 없다.
+
+**회사 컴퓨터 등에서 텍스트만 받으려면**: `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/KKWANH/album.git` (음원은 포인터 파일만 받음, LFS 다운로드 한도 절약). 필요한 음원만 `git lfs pull --include="08 웃돈/**"`처럼 받는다.
 
 ## 어디서부터 읽을까 (사람이든 AI든)
 1. `_작업실/README - 여기부터 읽기.md` — 기록 규칙

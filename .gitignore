@@ -1,11 +1,6 @@
-# 음원·프로젝트는 용량 때문에 올리지 않는다 (GitHub 파일당 100MB 제한, 폴더 전체 8GB+)
-*.wav
-*.mp3
-*.m4a
-*.aif
-*.aiff
-*.flac
-*.ogg
+# 올리지 않는 것
+*.zip
+*/원본 zip/
 *.band/
 *.band
 .DS_Store
