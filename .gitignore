@@ -1,6 +1,14 @@
 # 올리지 않는 것
 *.zip
 */원본 zip/
-*.band/
-*.band
 .DS_Store
+*.nosync/
+
+# GarageBand 프로젝트(.band): 프로젝트 데이터·자동 저장은 올리고, 안의 음원은 리드 보컬 녹음만 올린다
+# (나머지 음원은 곡 폴더의 스템과 중복이라 LFS 용량 10 GiB를 넘기지 않으려고 뺌)
+**/*.band/Media/Audio Files/*
+!**/*.band/Media/Audio Files/리드 보컬*
+!**/*.band/Media/Audio Files/리드 보컬*
+
+# pull 병합 때 만든 백업
+_백업/
