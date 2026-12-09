@@ -1,28 +1,24 @@
 # 기계가 아닙니다 (album)
 
 김관호의 앨범 작업 폴더. 신스가 섞인 슈게이즈/드림팝, 기계적인 것을 아날로그 음악으로 다룬다.
-음원(wav·mp3·m4a)은 Git LFS로 올라가 있다. GarageBand 프로젝트(.band)와 Suno에서 받은 zip 원본은 없다.
+음원(wav·mp3·m4a)은 Git LFS로 올라가 있다. GarageBand 프로젝트(.band)와 Suno zip 원본은 없다.
 
-**회사 컴퓨터 등에서 텍스트만 받으려면**: `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/KKWANH/album.git` (음원은 포인터 파일만 받음, LFS 다운로드 한도 절약). 필요한 음원만 `git lfs pull --include="08 웃돈/**"`처럼 받는다.
+- 텍스트만 받기: `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/KKWANH/album.git`
+- 필요한 음원만 받기: `git lfs pull --include="04 웃돈/**"`
+- **음원 듣기 (Suno 없이)**: `음원 플레이어.html` 더블클릭 → 브라우저에서 곡별 테이크·스템 재생, 스템 동시 재생·음소거, 앨범 순서 재생. 음원을 추가하면 `_tools/플레이어 다시 만들기.bat` (Mac: `python3 _tools/make_player.py`)
 
-## 어디서부터 읽을까 (사람이든 AI든)
-1. `_작업실/README - 여기부터 읽기.md` — 기록 규칙
-2. `_작업실/00 현재 상태.md` — 지금 어디까지 왔는지
-3. `_작업실/곡별 제작 계획 (2026-12-08).md` — 곡별 기준표와 만드는 순서
-4. `_작업실/01 결정 기록.md` — 사용자가 확정한 것 (추가만 함)
-5. `_작업실/02 메시지함.md` — 대화끼리 주고받는 요청
-6. 한 파일로 보려면 `_작업실/외부 AI용 묶음.md`
-
-## 트랙리스트 작업안 (2026-12-08)
-1 고물 → 2 초록 불 → 3 기계가 아닙니다 → 4 웃돈 → 5 mOTORIK → 6 Interlude → 7 Green Christmas → 8 기다려 줘서 감사합니다 → 9 High Flight
+## 읽는 순서
+1. `AGENTS.md` — 모든 AI와 사람이 따르는 규칙 (Claude Code는 `CLAUDE.md`가 이 파일을 불러옴)
+2. `_작업실/정보/트랙리스트.md`, `정보/곡 상태.md`, `정보/열린 질문.md` — 지금 사실
+3. `_작업실/기록/결정 기록.md` — 사용자가 확정한 것 (추가만)
+4. 한 파일로 보려면 `_작업실/외부 AI/묶음.md`
 
 ## 폴더
 | 폴더 | 내용 |
 |---|---|
-| `_작업실/` | 원본 기록: 상태, 결정, 메시지함, 컨셉, 가사, 대화 기록, 받은 자료, Suno 스크립트 |
-| `01 고물/` … `07 마지막 곡 (프렌치 아날로그)/` | 곡별 폴더. 여기서는 MIDI 추출본·악보만 보인다(스템 음원 제외) |
-| `GarageBand/` | GarageBand에서 쓰는 MIDI (프로젝트 파일은 제외) |
-| `보관/`, `보류 - 오타/` | 이전 판, 보류곡 |
-| `_tools/` | `make_bundle.sh`(외부 AI용 묶음 생성), `review.py`, `github_push.sh` |
-
-곡 폴더 번호는 예전 순서 기준이다. 현재 순서는 위 트랙리스트를 따른다.
+| `01 고물/` … `09 High Flight/` | 곡별 음원·스템·MIDI. 번호 = 트랙 번호 |
+| `GarageBand/` | GarageBand에서 쓰는 MIDI·wav (프로젝트 파일은 Mac에만) |
+| `보관/` | 이전 판, 제외곡, 보류곡 |
+| `_작업실/` | 원본 기록: `정보/`, `기록/`, `피드백/`, `받은 자료/`, `외부 AI/` |
+| `_an/` | 분석용 원자료·스크립트 |
+| `_tools/` | `make_bundle.sh`(외부 AI 묶음), `make_player.py`(음원 플레이어), `review.py`, `github_push.sh` |
