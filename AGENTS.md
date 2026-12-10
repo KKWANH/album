@@ -18,7 +18,7 @@
 | 외부 AI 묶음 다시 만들기 (기록을 고친 뒤 매번) | `bash _tools/make_bundle.sh` → `_작업실/외부 AI/묶음.md` |
 | 음원 플레이어 다시 만들기 (음원·트랙리스트를 바꾼 뒤) | Windows `_tools\플레이어 다시 만들기.bat` / Mac `python3 _tools/make_player.py` |
 | 텍스트만 클론 | `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/KKWANH/album.git` |
-| 음원 일부만 받기 | `git lfs pull --include="04 웃돈/**"` |
+| 음원 일부만 받기 | `git lfs pull --include="06 웃돈/**"` |
 | GitHub에 올리기 (사용자만) | Mac: `bash "/Volumes/kwanhokim/Music/기계가 아닙니다/_tools/github_push.sh"` |
 | 믹스 자기 점검 | `python3 _tools/review.py MIX.wav REF.wav BPM '[["intro",1,10],...]'` |
 | 신스·베이스 톤 비교 (방법: `_작업실/스킬/톤 만들기.md`) | `python3 _tools/tone_match.py compare MINE.wav REF.wav --bpm B --bars A-B` |
@@ -99,7 +99,6 @@ Windows에서는 `.band` 안의 파일 이름(`:` 포함)을 만들 수 없어�
 - 청자가 "여기서 이걸 말하려는구나" 하고 장치를 알아채는 순간을 만들지 않는다. 속삭이거나 메시지를 대놓고 전하는 줄은 뺀다
 - 기계 말은 「기계가 아닙니다」의 "다시 시도"만 쓴다
 - 사람→기계 소리 장치는 없다 (2026-12-10). 5번 Interlude는 직접 친 피아노를 손보기만 한다. 끊김·하드 컷이 있던 「기다려 줘서 감사합니다」는 다음 발매용으로 보관했다
-- 트랙 번호는 8곡 체계(2026-12-10)다. 곡 폴더 번호는 아직 옛 9곡 번호일 수 있으니 `정보/트랙리스트.md`의 폴더 열을 따른다
 - 측정값은 추정이다. 소리가 좋은지는 사용자가 귀로 판단한다
 
 ## 8. 끝낼 때 확인

@@ -4,7 +4,7 @@
 음원(wav·mp3·m4a)은 Git LFS로 올라가 있다. GarageBand 프로젝트(.band)와 Suno zip 원본은 없다.
 
 - 텍스트만 받기: `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/KKWANH/album.git`
-- 필요한 음원만 받기: `git lfs pull --include="04 웃돈/**"`
+- 필요한 음원만 받기: `git lfs pull --include="06 웃돈/**"`
 - **음원 듣기 (Suno 없이)**: `음원 플레이어.html` 더블클릭 → 브라우저에서 곡별 테이크·스템 재생, 스템 동시 재생·음소거, 앨범 순서 재생. 음원을 추가하면 `_tools/플레이어 다시 만들기.bat` (Mac: `python3 _tools/make_player.py`)
 
 ## 읽는 순서
@@ -16,7 +16,7 @@
 ## 폴더
 | 폴더 | 내용 |
 |---|---|
-| `01 고물/` … `09 High Flight/` | 곡별 음원·스템·MIDI. 번호 = 트랙 번호 |
+| `01 고물/` … `08 High Flight/` | 곡별 음원·스템·MIDI. 번호 = 트랙 번호 |
 | `GarageBand/` | GarageBand에서 쓰는 MIDI·wav (프로젝트 파일은 Mac에만) |
 | `아티스트/` | 아티스트 이름·장르·시대 느낌 정하기 (취향 분석, 이름 후보) |
 | `커버/` | 앨범 커버: `커버 후보 15.md`, `라운드.md`(5라운드 진행표), 라운드별 프롬프트·시안(`tryN/`)·평가, `사진 후보와 촬영 방법 (1차).md` |

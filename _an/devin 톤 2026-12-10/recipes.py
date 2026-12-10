@@ -16,12 +16,12 @@ SONGS = [
     ("1 고물", "01 고물/스템 (98BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
     ("2 초록 불", "02 초록 불/스템 (108BPM)", ["3 Bass.mp3", "5 Keyboard.mp3", "7 Synth.mp3"]),
     ("3 기계가 아닙니다", "03 기계가 아닙니다/스템 (113BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
-    ("4 웃돈 (B)", "04 웃돈/웃돈 B 드림팝 (3d3178d3)/스템 (70BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
-    ("5 mOTORIK", "05 mOTORIK/스템 (132BPM)", ["2 Bass.wav", "4 Keyboard.wav", "7 Synth.wav"]),
-    ("6 Interlude (바로크 레퍼런스)", "06 Interlude/레퍼런스/Interlude 바로크 (cc79c979)/스템 (104BPM)", ["2 Keyboard.wav", "3 Synth.wav"]),
+    ("4 웃돈 (B)", "06 웃돈/웃돈 B 드림팝 (3d3178d3)/스템 (70BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
+    ("5 mOTORIK", "04 mOTORIK/스템 (132BPM)", ["2 Bass.wav", "4 Keyboard.wav", "7 Synth.wav"]),
+    ("6 Interlude (바로크 레퍼런스)", "05 Interlude/레퍼런스/Interlude 바로크 (cc79c979)/스템 (104BPM)", ["2 Keyboard.wav", "3 Synth.wav"]),
     ("7 Green Christmas (A)", "07 Green Christmas/Green Christmas A 원형 (cbf74344)/스템 (195BPM)", ["3 Bass.wav", "5 Keyboard.wav", "6 Synth.wav"]),
-    ("8 기다려 줘서 감사합니다", "08 기다려 줘서 감사합니다/스템 (72BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
-    ("9 High Flight", "09 High Flight/High Flight (f8492fa5)/스템 (103BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
+    ("8 기다려 줘서 감사합니다", "보관/기다려 줘서 감사합니다 (다음 발매용)/스템 (72BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
+    ("9 High Flight", "08 High Flight/High Flight (f8492fa5)/스템 (103BPM)", ["3 Bass.wav", "5 Keyboard.wav", "8 Synth.wav"]),
 ]
 
 MAX_END = {"5 mOTORIK": 127 * 4 * 60 / 132}  # album edit: bars 1-127 (트랙리스트)
