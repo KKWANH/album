@@ -109,6 +109,7 @@
 | 대화 | 담당 | 기록 |
 |---|---|---|
 | Claude「고물 제작」 (claude.ai music 프로젝트, Mac) | 「고물」 GarageBand 제작·믹스·보컬 보정 | `기록/대화 기록/Claude - 고물 제작.md` |
+| Claude「mOTORIK 제작」 (claude.ai music 프로젝트, Mac) | 5번 mOTORIK GarageBand 제작 | `기록/대화 기록/Claude - mOTORIK 제작.md` |
 | Claude「컨셉·가사」 (claude.ai music 프로젝트) | 컨셉 재정비, 가사 | `기록/대화 기록/Claude - 컨셉·가사.md` |
 | Devin「외부 리뷰」 (회사 PC) | 외부 리뷰, 음원 측정, 저장소 구조·도구 (사용자 요청 시) | `기록/대화 기록/Devin - 외부 리뷰 (회사 PC).md` |
 | 그 밖의 외부 AI | 시작 안내: `_작업실/외부 AI/시작 프롬프트.md` | 사용자가 `기록/대화 기록/`에 저장 |
