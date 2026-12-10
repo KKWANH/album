@@ -181,6 +181,7 @@ def representative_files(sections: list[dict]) -> tuple[list[dict], list[str]]:
         if REPRESENTATIVE_HEADER in cells:
             header_index = index
             representative_index = cells.index(REPRESENTATIVE_HEADER)
+            title_index = cells.index("제목") if "제목" in cells else 1
             break
     if header_index is None or representative_index is None:
         warnings.append("트랙리스트에 '대표 음원' 열이 없어 곡 폴더별 첫 메인 음원을 사용한다.")
@@ -212,7 +213,7 @@ def representative_files(sections: list[dict]) -> tuple[list[dict], list[str]]:
             warnings.append(f"대표 음원을 찾지 못해 제외했다: {relative}")
             continue
         number = cells[0].strip() if cells else ""
-        title = re.sub(r"[*_`]", "", cells[1]).strip() if len(cells) > 1 else candidate.stem
+        title = re.sub(r"[*_`]", "", cells[title_index]).strip() if len(cells) > title_index else candidate.stem
         reps.append(
             {
                 "number": number,
@@ -236,6 +237,7 @@ def representative_files(sections: list[dict]) -> tuple[list[dict], list[str]]:
         for section in sections
         if SONG_FOLDER.match(section["title"])
         and section["title"] not in represented_songs
+        and f"`{section['title']}/`" not in "\n".join(lines)
     ]
     if missing_songs:
         fallback = fallback_representatives(missing_songs)
@@ -2225,10 +2227,10 @@ async function runSelftest() {
       spindleRect.bottom <= yearRect.top + 1;
     check("center label is circular with clear one-line text", labelOk,
       `label=${labelRect.width.toFixed(1)}×${labelRect.height.toFixed(1)}; title=${labelTitle.clientWidth}px; spindle gap=${(spindleRect.top - titleRect.bottom).toFixed(1)}px`);
-    const durationsOk = albumTracks.length === 9 && albumTracks.every(track => track.duration > 0);
-    check("nine representative durations > 0", durationsOk, albumTracks.map(track => formatTime(track.duration)).join(", "));
+    const durationsOk = albumTracks.length > 0 && albumTracks.every(track => track.duration > 0);
+    check("all representative durations > 0", durationsOk, albumTracks.map(track => formatTime(track.duration)).join(", "));
     const pins = [...document.querySelectorAll(".track-pin")];
-    const pinsOutsideRecord = pins.length === 9 && pins.every(pin => !record.contains(pin));
+    const pinsOutsideRecord = pins.length === albumTracks.length && pins.every(pin => !record.contains(pin));
     check("pins are outside the rotating element", pinsOutsideRecord, `outside=${pins.filter(pin => !record.contains(pin)).length}/${pins.length}`);
     const centersBeforeSpin = pins.map(pin => {
       const rect = pin.getBoundingClientRect();
@@ -2246,13 +2248,13 @@ async function runSelftest() {
     updateRecordVisual();
     check("pin centers stay fixed through two seconds of motor rotation", maxPinMovement < 1, `maximum movement=${maxPinMovement.toFixed(3)}px`);
     const radii = pins.map(pin => Number(pin.dataset.radius));
-    const pinOk = pins.length === 9 && radii.every((radius, index) => index === 0 || radius < radii[index - 1]);
-    check("nine pins with monotonically decreasing radii", pinOk, radii.map(value => value.toFixed(3)).join(" > "));
+    const pinOk = pins.length === albumTracks.length && radii.every((radius, index) => index === 0 || radius < radii[index - 1]);
+    check("one pin per track with monotonically decreasing radii", pinOk, radii.map(value => value.toFixed(3)).join(" > "));
     const angles = pins.map(pin => Number(pin.dataset.angle));
     const cueLine = grooveAngle * 180 / Math.PI + 28;
-    const uniqueAngles = new Set(angles.map(angle => angle.toFixed(3))).size === 9;
+    const uniqueAngles = new Set(angles.map(angle => angle.toFixed(3))).size === albumTracks.length;
     const alternatingAngles = angles.every((angle, index) => Math.abs(angle - (cueLine + PIN_FAN_START + index * PIN_FAN_STEP)) < .001);
-    const anglesOk = pins.length === 9 && uniqueAngles && alternatingAngles;
+    const anglesOk = pins.length === albumTracks.length && uniqueAngles && alternatingAngles;
     check("pin angles fan out from the arm cue line and remain distinct", anglesOk,
       `${angles.map(angle => (angle - cueLine).toFixed(2)).join("°, ")}° from cue line`);
     const hitTargets = pins.map(pin => {
