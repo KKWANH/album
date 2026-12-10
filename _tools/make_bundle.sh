@@ -18,7 +18,8 @@ OUT="외부 AI/묶음.md"
     정보/가사/*.md \
     "기록/결정 기록.md" \
     "기록/메시지함.md" \
-    "피드백/목록.md"; do
+    "피드백/목록.md" \
+    "../커버/커버 후보 15.md"; do
     [ -f "$f" ] || continue
     echo; echo "---"; echo "<!-- 파일: $f -->"; echo; cat "$f"
   done
