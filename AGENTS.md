@@ -21,8 +21,10 @@
 | 음원 일부만 받기 | `git lfs pull --include="04 웃돈/**"` |
 | GitHub에 올리기 (사용자만) | Mac: `bash "/Volumes/kwanhokim/Music/기계가 아닙니다/_tools/github_push.sh"` |
 | 믹스 자기 점검 | `python3 _tools/review.py MIX.wav REF.wav BPM '[["intro",1,10],...]'` |
+| 신스·베이스 톤 비교 (방법: `_작업실/스킬/톤 만들기.md`) | `python3 _tools/tone_match.py compare MINE.wav REF.wav --bpm B --bars A-B` |
 
-이 회사 PC(Windows)에서는 `python`이 Python 2다. Python 3은 `"C:\Program Files\Python313\python.exe"`로 실행한다.
+이 회사 PC(Windows)에서는 `python`이 Python 2다. Python 3은 `"C:\Program Files\Python313\python.exe"`로 실행한다. numpy·scipy가 필요한 측정 도구는 `"C:\Users\kwanhki\.venvs\album-analysis\Scripts\python.exe"`로 실행한다.
+Windows에서는 `.band` 안의 파일 이름(`:` 포함)을 만들 수 없어서 `*.band/`를 sparse-checkout으로 뺐다 (`.git/info/sparse-checkout`: `/*`, `!*.band/`). 받을 때는 `git -c core.protectNTFS=false pull --ff-only origin main`. `.band`는 Mac에서만 고친다.
 
 ## 3. 어디에 무엇이 있나 (사실은 한 곳에만)
 | 알고 싶은 것 | 유일한 출처 |

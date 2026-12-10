@@ -69,3 +69,11 @@
 - `_작업실/README - 여기부터 읽기.md`는 AGENTS.md를 가리키는 지도만 남김. 묶음 맨 앞에 AGENTS.md 포함
 - `음원 플레이어.html` 재디자인: LP 턴테이블(레코드 드래그로 재생·되감기, 바늘 드래그로 위치 이동, 곡별 핀, 싱글 올리기). Edge 자가 검사 통과, Mac Safari 미검증
 - 사용자 수정 반영: `피드백/목록.md` 링크 형식(AGENTS.md 예시에 반영), `받은 자료/목록.md` 깨진 경로 고침
+
+## mOTORIK pull·핀·톤 도구 (2026-12-10)
+- pull: 집(Mac) 커밋 `eaa651f`, `4cb17e4`(mOTORIK MIDI v10, `05 mOTORIK.band`, mOTORIK 대화 기록) 받음. Windows는 `.band` 안 파일 이름(`:`) 때문에 `*.band/`를 sparse-checkout으로 뺌 (AGENTS.md 2장). origin과 차이 0
+- 사용자 결정: 4번 웃돈 = B 드림팝 (`결정 기록`, `정보/` 4개 파일 갱신)
+- 플레이어 핀: 핀을 회전하는 레코드 밖에 고정, 바깥 1번 → 안쪽 9번. 바늘 옆에 몰려 겹치던 배치를 36°씩 퍼지는 나선으로 바꾸고 번호를 붙임. Edge 자가 검사 전부 통과 (1400·492 px)
+- ui-ux-pro-max: 보안 검사 DO_NOT_INSTALL이라 설치하지 않고 데이터만 참고 (드래그에는 클릭·키보드 대안을 둔다)
+- 톤: `_tools/tone_match.py`(profile/compare), `_tools/tests/test_tone_match.py`(합성 신호 7개 통과), `_작업실/스킬/톤 만들기.md`, `피드백/2026-12-10 Devin 곡별 신스 톤 레시피.md`, 원자료 `_an/devin 톤 2026-12-10/`
+- 측정 한계: Suno Keyboard·Synth 스템은 대부분 화음이라 파형 판정 불가. 엔벨로프는 음이 붙은 16분 펄스에서 확신 낮음

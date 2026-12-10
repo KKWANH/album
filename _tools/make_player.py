@@ -274,7 +274,7 @@ def render_main_players(items: list[dict], take_title: str) -> str:
         name = html.escape(item["name"])
         path = html.escape(item["path"])
         href = html.escape(item["href"], quote=True)
-        disc_title = html.escape(take_title, quote=True)
+        disc_title = html.escape(re.sub(r"^\d{2}\s+", "", take_title), quote=True)
         rendered.append(
             '<div class="library-mix">'
             f'<div class="mix-heading"><span>{name}</span>'
@@ -298,7 +298,7 @@ def render_stem_mixer(group: dict, group_number: int) -> str:
             f'<audio preload="none" src="{href}"></audio>'
             f'<span class="stem-name">{name}</span>'
             '<label class="toggle"><input type="checkbox" class="mute"> 음소거</label>'
-            '<button type="button" class="solo" aria-pressed="false">Solo</button>'
+            '<button type="button" class="solo" aria-pressed="false">솔로</button>'
             '<label class="volume">음량 <input type="range" class="stem-volume" min="0" max="1" step="0.01" value="1"></label>'
             f'<span class="file-path">{path}</span>'
             "</div>"
@@ -308,13 +308,12 @@ def render_stem_mixer(group: dict, group_number: int) -> str:
         f"<summary>{title} ({len(group['files'])}개 트랙)</summary>"
         f'<div class="mixer" id="mixer-{group_number}">'
         '<div class="mixer-controls">'
-        '<button type="button" class="play-all">전체 재생</button>'
+        '<button type="button" class="play-all">재생</button>'
         '<button type="button" class="pause-all">일시정지</button>'
         '<button type="button" class="stop-all">정지</button>'
-        '<label class="shared-seek-label">공유 위치 <input type="range" class="shared-seek" min="0" max="0" step="0.01" value="0"></label>'
+        '<label class="shared-seek-label">위치 <input type="range" class="shared-seek" min="0" max="0" step="0.01" value="0"></label>'
         '<span class="mixer-time">0:00</span>'
         "</div>"
-        '<p class="mixer-note">모든 스템의 위치를 함께 움직인다. 재생 중 50 ms 넘게 어긋나면 다시 맞춘다.</p>'
         + "\n".join(rows)
         + "</div></details>"
     )
@@ -325,10 +324,12 @@ def render_sections(sections: list[dict]) -> tuple[str, int]:
     mixer_number = 0
     item_count = 0
     for section in sections:
-        title = html.escape(section["title"])
+        title = re.sub(r"^\d{2}\s+", "", section["title"])
+        title = html.escape(title)
         rendered_takes = []
         for take in section["takes"]:
-            take_title = html.escape(take["title"])
+            take_label = re.sub(r"^\d{2}\s+", "", take["title"])
+            take_title = html.escape(take_label)
             take_items = [*take["main"]]
             stem_count = sum(len(group["files"]) for group in take["stem_groups"])
             item_count += len(take_items) + stem_count
@@ -341,18 +342,17 @@ def render_sections(sections: list[dict]) -> tuple[str, int]:
                 mixer_number += 1
                 content.append(render_stem_mixer(group, mixer_number))
             rendered_takes.append(
-                '<article class="library-take">'
-                f'<div class="take-heading"><span class="take-kicker">TAKE / {take_title}</span>'
-                f'<span class="take-count">{len(take_items)} MIX · {stem_count} STEM</span></div>'
+                '<div class="library-take">'
+                f'<h3 class="take-heading">{take_title}</h3>'
                 + "\n".join(content)
-                + "</article>"
+                + "</div>"
             )
         if rendered_takes:
             rendered_sections.append(
-                f'<section class="library-section"><header class="section-heading"><h2>{title}</h2>'
-                f'<span class="section-count">{len(section["takes"]):02d} TAKES</span></header>'
+                f'<details class="library-section"><summary class="section-heading">{title}</summary>'
+                '<div class="library-takes">'
                 + "\n".join(rendered_takes)
-                + "</section>"
+                + "</div></details>"
             )
     return "\n".join(rendered_sections), item_count
 
@@ -361,7 +361,7 @@ def render_sleeve_tracks(reps: list[dict]) -> tuple[str, str]:
     rows = []
     media = []
     for index, item in enumerate(reps):
-        number = html.escape(str(item.get("number", "")).zfill(2))
+        number = html.escape(str(item.get("number", "")).lstrip("0") or "1")
         title = html.escape(item["title"])
         href = html.escape(item["href"], quote=True)
         label = f"{number} {item['title']}".strip()
@@ -433,27 +433,28 @@ def render_page(sections: list[dict], items_html: str, warnings: list[str]) -> s
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12110e">
-<title>기계가 아닙니다 · Listening Room</title>
+<meta name="theme-color" content="#b9bdb3">
+<title>기계가 아닙니다</title>
 <style>
 :root {
-  color-scheme: dark;
-  --room: #12110e;
-  --room-soft: #1b1914;
-  --wood: #54351f;
-  --wood-light: #8a5a35;
-  --metal: #aaa9a1;
-  --paper: #eee5d0;
-  --paper-ink: #25251f;
-  --paper-rule: #716c5f;
-  --green: #3dff8a;
-  --muted: #9d988c;
+  color-scheme: light;
+  --room: #b9bdb3;
+  --room-soft: #d9dad5;
+  --wood: #8d9089;
+  --wood-light: #d9dad5;
+  --metal: #d9dad5;
+  --paper: #b9bdb3;
+  --paper-ink: #23261f;
+  --paper-rule: #8d9089;
+  --green: #2f5d4a;
+  --signal: #45d16e;
+  --muted: #666b63;
   --serif: "AppleMyungjo", "Batang", "Nanum Myeongjo", serif;
-  --machine: "Bahnschrift", "DIN Alternate", "Avenir Next Condensed", sans-serif;
-  --time: "Consolas", "SF Mono", monospace;
+  --machine: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --time: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-family: var(--machine);
   background: var(--room);
-  color: #e5decf;
+  color: var(--paper-ink);
 }
 * { box-sizing: border-box; }
 html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
@@ -553,6 +554,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 .vinyl-disc {
   position: absolute;
+  z-index: 3;
   inset: 2.4%;
   overflow: hidden;
   border: 1px solid #424440;
@@ -561,7 +563,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
     repeating-radial-gradient(circle at 50% 50%, #ffffff19 0 1px, #0b0c0b 1.6px 3.1px, #242522 3.5px 4px),
     radial-gradient(circle at 50% 50%, #252723 0%, #10110f 55%, #070807 100%);
   box-shadow: inset 0 0 17px #000, 0 0 1px #fff6;
-  transform: rotate(var(--record-angle, 0deg));
+  transform: rotate(0deg);
   touch-action: none;
   cursor: grab;
   user-select: none;
@@ -578,14 +580,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .record-sheen {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   border-radius: 50%;
   background: conic-gradient(from 27deg, transparent 0 18%, #f5e9d20a 22%, #ffffff18 27%, transparent 35% 60%, #d0d0c508 72%, transparent 81%);
   mix-blend-mode: screen;
-  transform: rotate(var(--counter-angle, 0deg));
+  transform: none;
+  -webkit-mask-image: radial-gradient(circle, transparent 0 23%, #000 30%);
+  mask-image: radial-gradient(circle, transparent 0 23%, #000 30%);
   pointer-events: none;
 }
-.record-track-rings, .record-pins { position: absolute; inset: 0; z-index: 3; }
+.record-overlay { position: absolute; z-index: 4; inset: 2.4%; border-radius: 50%; pointer-events: none; }
+.record-track-rings, .record-pins { position: absolute; inset: 0; pointer-events: none; }
+.record-track-rings { z-index: 1; }
+.record-pins { z-index: 2; }
+.track-pin { pointer-events: auto; }
 .track-ring {
   position: absolute;
   left: 50%;
@@ -603,22 +611,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   z-index: 5;
   left: var(--pin-x);
   top: var(--pin-y);
-  width: 24px;
-  height: 24px;
-  min-width: 24px;
-  min-height: 24px;
+  width: 9px;
+  height: 9px;
   padding: 0;
-  border: 1px solid #d8dfd1;
+  border: 0;
   border-radius: 50%;
-  background: #101511;
-  box-shadow: 0 0 0 3px #0a0d0aaa, 0 0 4px #d2d3c644;
+  background: transparent;
   transform: translate(-50%, -50%);
   cursor: pointer;
+  overflow: visible;
 }
-.track-pin::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: #9aa18e; opacity: .84; }
-.track-pin::after { content: ""; position: absolute; width: 5px; height: 5px; left: 5px; top: 4px; border-radius: 50%; background: white; opacity: .95; }
-.track-pin.is-current::before, .track-pin.is-highlight::before { background: var(--green); opacity: 1; }
-.track-pin.is-current, .track-pin.is-highlight { box-shadow: 0 0 0 5px #3dff8a24, 0 0 17px #3dff8a; }
+.track-pin::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); pointer-events: auto; }
+.track-pin::after { content: ""; position: absolute; width: 9px; height: 9px; left: 50%; top: 50%; border: 1px solid #d8dfd1; border-radius: 50%; background: #9aa18e; box-shadow: 0 0 4px #d2d3c644; transform: translate(-50%, -50%); pointer-events: none; }
+.track-pin.is-current::after, .track-pin.is-highlight::after { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 4px #3dff8a24, 0 0 12px #3dff8a; }
+.track-pin:focus-visible::before { outline: 2px solid var(--green); outline-offset: 3px; }
 .record-label {
   position: absolute;
   z-index: 4;
@@ -647,11 +653,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   pointer-events: none;
 }
 .record-label::before { content: ""; position: absolute; inset: 6%; border: 1px solid #1d211b6a; border-radius: 50%; }
-.label-side { grid-row: 2; align-self: end; color: #56624d; font: 600 clamp(4px, 4.3cqw, 8px)/1 var(--machine); letter-spacing: .04em; white-space: nowrap; }
-.label-title { grid-row: 3; width: 100%; max-width: 100%; color: #22241c; font: 600 clamp(5px, 7.2cqw, 12px)/1 var(--serif); letter-spacing: -.09em; white-space: nowrap; overflow: hidden; }
-.label-year { grid-row: 5; align-self: start; color: #4f5747; font: clamp(4px, 3.8cqw, 7px)/1 var(--time); letter-spacing: .09em; }
+.label-side { grid-row: 2; align-self: end; color: #56624d; font: 600 clamp(5px, 5.6cqw, 8px)/1 var(--machine); letter-spacing: 0; white-space: nowrap; }
+.label-title { grid-row: 3; width: 100%; max-width: 100%; color: #22241c; font: 600 clamp(5px, 8.2cqw, 12px)/1 var(--serif); letter-spacing: -.025em; white-space: nowrap; overflow: hidden; }
+.label-year { grid-row: 5; align-self: start; color: #4f5747; font: clamp(5px, 4.5cqw, 7px)/1 var(--time); letter-spacing: 0; }
 .spindle { position: relative; z-index: 2; grid-row: 4; width: 8px; height: 8px; border-radius: 50%; background: #e0dfd3; box-shadow: 0 0 0 2px #22251f; }
 .tonearm-svg { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.arm-assembly, .stylus-group { transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.tonearm-svg.arm-direct .arm-assembly, .tonearm-svg.arm-direct .stylus-group, .tonearm-svg.arm-direct .arm-weight { transition: none; }
 .arm-shadow { stroke: #160f0b; stroke-width: 18; stroke-linecap: round; opacity: .48; }
 .arm-line { stroke: url(#armMetal); stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 2px 2px #0009); }
 .arm-fine { stroke: #e1dfd3; stroke-width: 1.3; stroke-linecap: round; opacity: .75; }
@@ -688,13 +696,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   box-shadow: inset 0 1px #fff2, 0 2px 3px #0008;
   cursor: pointer;
 }
-.machine-button:hover { color: white; border-color: #e3d8bd; }
 .machine-button.primary { color: #172016; background: linear-gradient(#d3c8a9, #8e856e); font-weight: 700; }
 .speed-button { min-width: 58px; }
 .power-cluster { display: flex; align-items: center; gap: 7px; color: #d0c4ad; font: .57rem var(--machine); letter-spacing: .09em; }
 .power-led { width: 8px; height: 8px; border-radius: 50%; background: #344237; box-shadow: inset 0 0 0 1px #89928166; }
-.power-led.is-on { background: var(--green); box-shadow: 0 0 6px var(--green), 0 0 16px #3dff8a77; animation: led-breathe 2.4s ease-in-out infinite; }
-@keyframes led-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.power-led.is-on { background: var(--signal); box-shadow: 0 0 0 4px #45d16e24; }
+.power-led.is-standby { background: var(--signal); box-shadow: 0 0 0 3px #45d16e20; }
 .volume-row { display: flex; align-items: center; justify-content: space-between; color: #cbb99d; font: .6rem var(--machine); letter-spacing: .12em; text-transform: uppercase; }
 .volume-knob {
   width: 43px;
@@ -719,6 +726,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .single-mode .record-label { width: 49%; }
 .single-mode .spindle { width: 11px; height: 11px; }
 .single-mode .label-title { width: 94%; font-size: clamp(5px, .75vw, 9px); line-height: 1.08; white-space: normal; overflow-wrap: anywhere; }
+.single-mode .record-overlay { inset: 15%; }
 .single-mode .record-track-rings, .single-mode .record-pins { display: none; }
 .single-mode .label-side { color: #31513b; }
 .gesture-note { margin: 9px 0 0; color: #777166; font: .69rem var(--machine); letter-spacing: .08em; }
@@ -763,7 +771,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   border: 0;
   cursor: pointer;
 }
-.sleeve-track:hover, .sleeve-track.is-current, .sleeve-track.is-highlight { background: #c6ba9a55; }
+.sleeve-track.is-current, .sleeve-track.is-highlight { background: #2f5d4a18; }
 .sleeve-number { color: #53694f; font: .75rem var(--time); }
 .sleeve-title-text { font: 600 .96rem/1.15 var(--serif); }
 .sleeve-duration { color: #5f5c50; font: .72rem var(--time); }
@@ -778,7 +786,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   text-transform: uppercase;
   cursor: pointer;
 }
-.sleeve-play:hover { background: #344735; }
 .key-hint { color: #716b5e; font: .6rem var(--time); }
 .warning {
   margin: 0 0 22px;
@@ -815,7 +822,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-vis
   letter-spacing: .06em;
   cursor: pointer;
 }
-.load-single:hover { border-color: var(--green); color: var(--green); }
 .stem-panel { margin: 10px 0 0; border-top: 1px solid #a99e873d; border-bottom: 1px solid #a99e873d; }
 .stem-panel summary { padding: 9px 2px; color: #d3c7b0; font: .66rem var(--machine); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 .mixer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 0; }
@@ -839,23 +845,6 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .lp-media { position: fixed; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; left: -10px; top: -10px; }
 #selftest { white-space: pre-wrap; margin: 20px; padding: 12px; background: #050505; color: #3dff8a; font: 13px var(--time); }
-@keyframes paper-arrive {
-  from { transform: translateY(9px); }
-  to { transform: translateY(0); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .room-header { animation: paper-arrive .65s ease-out both; }
-  .machine-column { animation: paper-arrive .72s .08s ease-out both; }
-  .sleeve { animation: paper-arrive .72s .17s ease-out both; }
-  .sleeve-entry:nth-child(2) { animation: paper-arrive .45s .05s ease-out both; }
-  .sleeve-entry:nth-child(3) { animation: paper-arrive .45s .09s ease-out both; }
-  .sleeve-entry:nth-child(4) { animation: paper-arrive .45s .13s ease-out both; }
-  .sleeve-entry:nth-child(5) { animation: paper-arrive .45s .17s ease-out both; }
-  .sleeve-entry:nth-child(6) { animation: paper-arrive .45s .21s ease-out both; }
-  .sleeve-entry:nth-child(7) { animation: paper-arrive .45s .25s ease-out both; }
-  .sleeve-entry:nth-child(8) { animation: paper-arrive .45s .29s ease-out both; }
-  .sleeve-entry:nth-child(9) { animation: paper-arrive .45s .33s ease-out both; }
-}
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .sleeve { max-width: none; }
@@ -935,14 +924,240 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 </style>
+<style id="deck-style">
+:root {
+  color-scheme: light;
+  --wall: #b9bdb3;
+  --aluminium: #d9dad5;
+  --aluminium-shade: #8d9089;
+  --vinyl: #141513;
+  --label: #2f5d4a;
+  --ink: #23261f;
+  --signal: #45d16e;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --serif: "AppleMyungjo", "Batang", "Nanum Myeongjo", serif;
+  --sans: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--wall);
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; max-width: 100%; margin: 0; overflow-x: hidden; background: var(--wall); color: var(--ink); }
+html { scroll-behavior: auto; }
+body { min-width: 320px; font: 1rem/1.45 var(--sans); }
+button, input { font: inherit; }
+button { color: inherit; -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--label); outline-offset: 3px; }
+.room-shell { width: 100%; min-width: 0; max-width: 1500px; margin: 0 auto; padding: clamp(18px, 3vw, 42px); }
+.room-header { min-width: 0; margin-bottom: clamp(22px, 3vw, 40px); padding: 0; border: 0; }
+.room-title h1 { margin: 0; color: var(--ink); font: 500 clamp(2.2rem, 4.5vw, 4rem)/1.04 var(--serif); letter-spacing: -.025em; font-optical-sizing: auto; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: clamp(24px, 4vw, 60px); align-items: start; padding: 0 0 clamp(36px, 6vw, 76px); }
+.machine-column, .sleeve, .library { min-width: 0; max-width: 100%; }
+.plinth {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 570;
+  overflow: hidden;
+  border: 1px solid var(--aluminium-shade);
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(90deg, rgba(35, 38, 31, .035) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, var(--aluminium), var(--aluminium-shade));
+  box-shadow: 0 8px 16px rgba(35, 38, 31, .14), inset 0 1px rgba(217, 218, 213, .8);
+}
+.plinth::before { inset: 7px; border-color: rgba(35, 38, 31, .16); border-radius: 5px; }
+.plinth::after { display: none; }
+.record-stage { position: absolute; inset: 0; }
+.record-stage::before, .record-stage::after { display: none; }
+.platter {
+  background: radial-gradient(circle, var(--vinyl) 0 45%, var(--aluminium-shade) 46% 47%, var(--aluminium) 48% 49%, var(--aluminium-shade) 50% 51%, var(--ink) 52% 100%);
+  box-shadow: 0 5px 12px rgba(35, 38, 31, .22), inset 0 1px 3px rgba(217, 218, 213, .6);
+}
+.platter-metal {
+  border-color: var(--aluminium);
+  background: repeating-conic-gradient(from 0deg, var(--aluminium) 0deg .3deg, var(--aluminium-shade) .6deg 1.2deg);
+  box-shadow: inset 0 0 0 4px var(--aluminium-shade), 0 0 0 1px var(--ink);
+}
+.vinyl-disc {
+  position: absolute;
+  z-index: 3;
+  inset: 2.4%;
+  overflow: hidden;
+  border-color: var(--aluminium-shade);
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(217, 218, 213, .11) 0 1px, var(--vinyl) 1.6px 3.1px, rgba(141, 144, 137, .2) 3.5px 4px),
+    radial-gradient(circle at 50% 50%, var(--ink) 0%, var(--vinyl) 70%);
+  box-shadow: inset 0 0 12px rgba(20, 21, 19, .75);
+  transform: rotate(0deg);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.vinyl-disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, transparent 0 18%, rgba(20, 21, 19, .16) 19% 20%, transparent 21% 70%, rgba(20, 21, 19, .48) 92%, rgba(217, 218, 213, .16) 99%); pointer-events: none; }
+.record-overlay { position: absolute; z-index: 4; inset: 2.4%; border-radius: 50%; pointer-events: none; }
+.record-sheen { position: absolute; inset: 0; z-index: 0; border-radius: 50%; background: conic-gradient(from 27deg, transparent 0 18%, rgba(217, 218, 213, .035) 22%, rgba(217, 218, 213, .12) 27%, transparent 35% 60%, rgba(141, 144, 137, .04) 72%, transparent 81%); -webkit-mask-image: radial-gradient(circle, transparent 0 23%, #000 30%); mask-image: radial-gradient(circle, transparent 0 23%, #000 30%); pointer-events: none; }
+.record-track-rings, .record-pins { position: absolute; inset: 0; pointer-events: none; }
+.record-track-rings { z-index: 1; }
+.record-pins { z-index: 2; }
+.track-ring { position: absolute; left: 50%; top: 50%; width: var(--diameter); aspect-ratio: 1; border: 1px solid rgba(217, 218, 213, .09); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.track-ring { border-color: rgba(217, 218, 213, .09); }
+.track-ring.is-current, .track-ring.is-highlight { border-color: rgba(47, 93, 74, .55); box-shadow: none; }
+.track-pin { position: absolute; z-index: 3; left: var(--pin-x); top: var(--pin-y); display: block; width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); cursor: pointer; overflow: visible; pointer-events: auto; }
+.track-pin::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); pointer-events: auto; }
+.track-pin::after { content: attr(data-num); position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid var(--aluminium-shade); border-radius: 50%; background: var(--aluminium-shade); color: var(--ink); font: 600 8px/1 var(--sans); font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); pointer-events: none; }
+.track-pin.is-current::after { border-color: var(--signal); background: var(--signal); color: var(--ink); }
+.track-pin.is-highlight:not(.is-current)::after { color: var(--aluminium); }
+.track-pin.is-highlight:not(.is-current)::after { border-color: var(--label); background: var(--label); }
+.track-pin.is-current, .track-pin.is-highlight, .track-pin.is-current::after, .track-pin.is-highlight::after { box-shadow: none; }
+.track-pin:focus-visible::before { outline: 2px solid var(--label); outline-offset: 3px; }
+.record-label { color: var(--aluminium); background: var(--label); box-shadow: inset 0 0 0 1px rgba(217, 218, 213, .32); }
+.record-label::before { border-color: rgba(217, 218, 213, .28); }
+.label-side, .label-year { color: rgba(217, 218, 213, .82); }
+.label-side, .label-year { letter-spacing: 0; font-family: var(--sans); }
+.single-mode .label-side { color: var(--aluminium); }
+.label-title { color: var(--aluminium); letter-spacing: -.025em; }
+.spindle { background: var(--aluminium); box-shadow: 0 0 0 2px var(--ink); }
+.tonearm-svg { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.arm-assembly { position: absolute; left: 0; top: 0; width: 1px; height: 1px; background: transparent; transform-origin: 0 0; transition: transform 240ms var(--ease-out); }
+.arm-assembly::before { content: ""; position: absolute; left: 0; top: -4px; width: 100%; height: 9px; border-radius: 5px; background: linear-gradient(180deg, var(--aluminium), var(--aluminium-shade) 52%, var(--aluminium)); box-shadow: 0 1px 2px rgba(35, 38, 31, .2); }
+.arm-assembly::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 1px; background: rgba(217, 218, 213, .75); }
+.arm-hitline { position: absolute; left: 0; top: -14px; width: 100%; height: 28px; border: 0; padding: 0; background: transparent; cursor: grab; pointer-events: auto; touch-action: none; }
+.arm-weight, .arm-pivot { position: absolute; left: 0; top: 0; border-radius: 50%; transform-origin: 0 0; }
+.arm-weight { width: 34px; height: 34px; border: 3px solid var(--aluminium); background: var(--aluminium-shade); box-shadow: inset 0 0 0 2px rgba(35, 38, 31, .15); transition: transform 240ms var(--ease-out); }
+.arm-pivot { width: 30px; height: 30px; border: 4px solid var(--ink); background: var(--aluminium-shade); }
+.stylus-group { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; transition: transform 240ms var(--ease-out); pointer-events: none; }
+.stylus-head { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; background: var(--aluminium); }
+.stylus-head.lifted { background: var(--aluminium-shade); }
+.stylus-hit { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border: 0; border-radius: 50%; padding: 0; background: transparent; cursor: grab; pointer-events: auto; touch-action: none; }
+.stylus-hit:focus-visible { outline: 2px solid var(--label); }
+.tonearm-svg.arm-direct .arm-assembly, .tonearm-svg.arm-direct .stylus-group, .tonearm-svg.arm-direct .arm-weight { transition: none; }
+.control-deck { right: 3.4%; bottom: 5%; width: 37%; gap: 8px; }
+.display-window { min-height: 76px; padding: 9px 11px; border: 1px solid var(--aluminium-shade); background: var(--label); box-shadow: inset 0 1px rgba(217, 218, 213, .16); color: var(--aluminium); }
+.display-top { color: rgba(217, 218, 213, .78); font: .75rem/1.2 var(--sans); letter-spacing: 0; text-transform: none; }
+.display-track { margin: 5px 0 2px; color: var(--aluminium); font: 1rem/1.25 var(--sans); font-variant-numeric: tabular-nums; }
+.display-time { color: var(--aluminium); font: .9rem var(--sans); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.plinth-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; }
+.machine-button { min-height: 38px; padding: 6px 9px; border: 1px solid var(--aluminium-shade); border-radius: 4px; color: var(--ink); background: linear-gradient(180deg, var(--aluminium), var(--wall)); font: .86rem var(--sans); letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer; }
+.machine-button.primary { color: var(--ink); background: var(--aluminium); font-weight: 600; }
+.machine-button:active, .sleeve-play:active, .load-single:active, .mixer-controls button:active { transform: scale(.97); }
+.speed-button { min-width: 48px; font-variant-numeric: tabular-nums; }
+.power-cluster { color: var(--ink); font: .82rem var(--sans); letter-spacing: 0; }
+.power-led { background: var(--aluminium-shade); box-shadow: inset 0 0 0 1px rgba(35, 38, 31, .2); }
+.power-led.is-on, .power-led.is-standby { background: var(--signal); box-shadow: 0 0 0 3px rgba(69, 209, 110, .18); }
+.power-led.is-on { animation: none; }
+.power-led.is-standby { animation: standby-breathe 3.2s ease-in-out infinite; }
+@keyframes standby-breathe { 0%, 100% { opacity: .4; } 50% { opacity: .95; } }
+.volume-row { color: var(--ink); font: .85rem var(--sans); letter-spacing: 0; text-transform: none; }
+.volume-knob { border-color: var(--aluminium-shade); background: radial-gradient(circle at 34% 28%, var(--aluminium) 0 2%, transparent 3%), repeating-conic-gradient(from 4deg, var(--aluminium-shade) 0deg 1deg, transparent 1deg 12deg), radial-gradient(circle, var(--aluminium) 0 46%, var(--aluminium-shade) 48% 68%, var(--aluminium) 70% 73%, var(--aluminium-shade) 76%); box-shadow: inset 0 1px rgba(217, 218, 213, .6); }
+.volume-knob::after { background: var(--label); box-shadow: none; }
+.return-album { width: 100%; }
+.sleeve { padding: 0; color: var(--ink); background: transparent; box-shadow: none; overflow: visible; }
+.sleeve::before, .sleeve-head, .sleeve-title { display: none; }
+.sleeve-list { list-style: none; margin: 0; padding: 0; border: 0; }
+.sleeve-entry { border-bottom: 1px solid rgba(35, 38, 31, .18); }
+.sleeve-track { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; color: var(--ink); background: transparent; cursor: pointer; }
+.sleeve-number { color: var(--label); font: 1rem var(--sans); font-variant-numeric: tabular-nums; }
+.sleeve-title-text { color: var(--ink); font: 600 clamp(1rem, 1.3vw, 1.2rem)/1.35 var(--serif); }
+.sleeve-duration { color: var(--ink); font: .95rem var(--sans); font-variant-numeric: tabular-nums; }
+.sleeve-track.is-current { background: rgba(47, 93, 74, .08); }
+.sleeve-track.is-highlight { background: rgba(47, 93, 74, .05); }
+.sleeve-play { margin-top: 16px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--label); color: var(--label); background: transparent; font: .95rem var(--sans); text-transform: none; cursor: pointer; }
+.library { margin-top: clamp(36px, 6vw, 76px); }
+.library-header { display: block; margin-bottom: 16px; padding: 0; border: 0; }
+.library-header h2 { margin: 0; color: var(--ink); font: 500 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--serif); }
+.library-kicker, .section-count, .take-count, .take-kicker, .library-intro, .gesture-note, .sleeve-kicker, .sleeve-mark, .sleeve-title, .key-hint { display: none; }
+.library-section { display: block; margin: 0; border-top: 1px solid rgba(35, 38, 31, .24); }
+.library-section:last-child { border-bottom: 1px solid rgba(35, 38, 31, .24); }
+.library-section > summary { display: list-item; gap: 0; border: 0; padding: 13px 0; color: var(--ink); font: 600 1.15rem/1.3 var(--serif); cursor: pointer; }
+.library-section > summary::marker { color: var(--label); }
+.library-takes { padding: 0 0 8px clamp(10px, 2vw, 24px); }
+.library-take { padding: 9px 0 14px; border-bottom: 1px solid rgba(35, 38, 31, .16); }
+.take-heading { display: block; margin: 0 0 8px; color: var(--ink); font: 500 1rem/1.3 var(--serif); }
+.library-mix { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; align-items: center; margin: 10px 0 14px; }
+.mix-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; grid-column: 1 / -1; color: var(--ink); font: .95rem/1.35 var(--sans); }
+.library-mix audio { display: block; grid-column: 1 / -1; width: 100%; max-width: 680px; height: 36px; margin: 0; }
+.file-path { grid-column: 1 / -1; margin: 0; color: rgba(35, 38, 31, .7); font: .82rem/1.4 var(--sans); overflow-wrap: anywhere; }
+.load-single { padding: 6px 9px; border: 1px solid var(--aluminium-shade); border-radius: 3px; background: transparent; color: var(--label); font: .86rem var(--sans); cursor: pointer; }
+.stem-panel { margin: 7px 0 0; border-top: 1px solid rgba(35, 38, 31, .18); border-bottom: 1px solid rgba(35, 38, 31, .18); }
+.stem-panel summary { padding: 9px 0; color: var(--ink); font: .9rem var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer; }
+.mixer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 7px 0; }
+.mixer-controls button { border: 1px solid var(--aluminium-shade); border-radius: 3px; padding: 6px 9px; color: var(--ink); background: var(--aluminium); font: .82rem var(--sans); cursor: pointer; }
+.shared-seek-label { flex: 1 1 230px; color: var(--ink); font: .83rem var(--sans); }
+.shared-seek, .volume input { width: 100%; vertical-align: middle; accent-color: var(--label); }
+.mixer-time { color: var(--ink); font: .85rem var(--sans); font-variant-numeric: tabular-nums; }
+.mixer-note { display: none; }
+.stem-row { display: grid; grid-template-columns: minmax(140px, 1fr) auto auto minmax(120px, 180px); align-items: center; gap: 7px 12px; padding: 8px 0; border-top: 1px solid rgba(35, 38, 31, .15); }
+.stem-row audio { display: none; }
+.stem-name { color: var(--ink); font: .86rem var(--sans); overflow-wrap: anywhere; }
+.toggle, .volume { color: var(--ink); font: .8rem var(--sans); white-space: nowrap; }
+.volume input { width: 90px; }
+.stem-row .file-path { grid-column: 1 / -1; margin-top: 0; }
+.solo[aria-pressed="true"] { color: var(--label); border-color: var(--label); }
+.warning { margin: 0 0 20px; padding: 10px 12px; color: var(--ink); border-left: 2px solid var(--label); background: rgba(47, 93, 74, .08); }
+.warning ul { margin: 5px 0 0; padding-left: 1.25rem; }
+.lp-media { position: fixed; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; left: -10px; top: -10px; }
+#selftest { white-space: pre-wrap; margin: 20px; padding: 12px; background: var(--aluminium); color: var(--label); font: 13px var(--sans); }
+button { -webkit-tap-highlight-color: transparent; transition: transform 120ms var(--ease-out); }
+button:active:not(:focus-visible) { transform: scale(.97); }
+.track-pin:active:not(:focus-visible) { transform: translate(-50%, -50%) scale(.97); }
+.track-pin:focus-visible::before { outline: 2px solid var(--label); outline-offset: 3px; }
+.sleeve-track:focus-visible { outline-offset: 2px; }
+.volume-knob:focus-visible { outline: 2px solid var(--label); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .machine-button:hover, .mixer-controls button:hover { background-color: rgba(47, 93, 74, .08); }
+  .load-single:hover, .sleeve-play:hover { background-color: rgba(47, 93, 74, .08); }
+  .sleeve-track:hover { background: rgba(47, 93, 74, .05); }
+}
+@media (min-width: 701px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); }
+}
+@media (max-width: 700px) {
+  .room-shell { padding: 16px 12px 38px; }
+  .room-header { margin-bottom: 20px; }
+  .room-title h1 { font-size: clamp(2rem, 7vw, 2.5rem); }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 0 0 40px; }
+  .plinth { display: flex; flex-direction: column; gap: 9px; aspect-ratio: auto; overflow: visible; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .plinth::before, .plinth::after { display: none; }
+  .record-stage { position: relative; inset: auto; width: 100%; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--aluminium-shade); border-radius: 7px; background: repeating-linear-gradient(90deg, rgba(35, 38, 31, .035) 0 1px, transparent 1px 3px), linear-gradient(135deg, var(--aluminium), var(--aluminium-shade)); box-shadow: 0 6px 12px rgba(35, 38, 31, .12); }
+  .record-stage::before, .record-stage::after { display: none; }
+  .platter { left: 7%; top: 7%; width: 86%; }
+  .control-deck { position: relative; right: auto; bottom: auto; width: 100%; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 8px; padding: 9px; border: 1px solid var(--aluminium-shade); border-radius: 5px; background: var(--aluminium); }
+  .display-window { grid-column: 2; grid-row: 1 / 3; min-width: 0; min-height: 0; padding: 8px; }
+  .display-top { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .display-track { font-size: .92rem; white-space: normal; overflow-wrap: anywhere; }
+  .display-time { font-size: clamp(.72rem, 2.4vw, .9rem); white-space: nowrap; }
+  .plinth-controls { grid-column: 1; grid-row: 1; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .power-cluster { grid-column: 1 / -1; }
+  .volume-row { grid-column: 1; grid-row: 2; }
+  .return-album { grid-column: 1 / -1; }
+  .machine-button { min-height: 38px; padding: 5px; font-size: .82rem; }
+  .speed-button { min-width: 0; }
+  .volume-knob { width: 36px; height: 36px; }
+  .volume-knob::after { height: 9px; margin-top: -12px; transform-origin: 50% 15px; }
+  .sleeve-track { grid-template-columns: 1.8rem minmax(0, 1fr) auto; gap: 9px; padding: 11px 0; }
+  .stem-row { grid-template-columns: 1fr auto; }
+  .stem-row .volume { grid-column: 1 / -1; }
+  .stem-row .file-path { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .room-shell { max-width: 420px; margin-left: 0; margin-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .power-led.is-standby { animation: none; opacity: .72; }
+  .arm-assembly, .stylus-group { transition: none !important; }
+  button { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .power-led.is-standby { animation: standby-breathe 3.2s ease-in-out infinite; }
+}
+</style>
 </head>
 <body>
 <div class="room-shell">
   <header class="room-header">
     <div class="room-title">
-      <p class="eyebrow">SIDE A</p>
       <h1>기계가 아닙니다</h1>
-      <p>9곡 · 한 면 연속 재생</p>
     </div>
   </header>
   __WARNING__
@@ -953,74 +1168,61 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
           <div class="record-stage" id="record-stage">
             <div class="platter" id="platter">
               <div class="platter-metal"></div>
-              <div class="vinyl-disc" id="record" aria-label="레코드를 드래그해 재생 위치를 조절한다.">
-                <div class="record-track-rings" id="track-rings"></div>
-                <div class="record-pins" id="track-pins"></div>
-                <div class="record-sheen" id="record-sheen"></div>
+              <div class="vinyl-disc" id="record" role="group" tabindex="0" aria-label="레코드. 스페이스로 재생, 왼쪽과 오른쪽 화살표로 탐색, 숫자 1부터 9로 곡 선택">
                 <div class="record-label" id="record-label">
-                  <span class="label-side" id="label-side">SIDE A · 33⅓</span>
+                  <span class="label-side" id="label-side">Side A</span>
                   <strong class="label-title" id="label-title">기계가 아닙니다</strong>
                   <span class="spindle"></span>
                   <span class="label-year">2026</span>
                 </div>
               </div>
+              <div class="record-overlay" id="record-overlay">
+                <div class="record-sheen" id="record-sheen"></div>
+                <div class="record-track-rings" id="track-rings"></div>
+                <div class="record-pins" id="track-pins"></div>
+              </div>
             </div>
-            <svg class="tonearm-svg" id="tonearm-svg" viewBox="0 0 900 570" preserveAspectRatio="none" aria-label="드래그할 수 있는 톤암">
-              <defs>
-                <linearGradient id="armMetal" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0" stop-color="#e6e1d3"/>
-                  <stop offset=".25" stop-color="#6b6f69"/>
-                  <stop offset=".55" stop-color="#d2d2c8"/>
-                  <stop offset="1" stop-color="#5c5e59"/>
-                </linearGradient>
-              </defs>
-              <line id="arm-shadow" class="arm-shadow" x1="670" y1="70" x2="421" y2="139"/>
-              <line id="arm-line" class="arm-line" x1="670" y1="70" x2="421" y2="139"/>
-              <line id="arm-fine" class="arm-fine" x1="670" y1="70" x2="421" y2="139"/>
-              <circle id="arm-weight" class="arm-weight" cx="691" cy="64" r="17"/>
-              <circle class="arm-pivot" cx="670" cy="70" r="15"/>
-              <circle id="stylus-head" class="stylus-head" cx="421" cy="139" r="10"/>
-              <line id="arm-hitline" class="arm-hitline" x1="670" y1="70" x2="421" y2="139" tabindex="0" role="slider" aria-label="톤암, 왼쪽과 오른쪽 화살표로 탐색" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"/>
-              <circle id="stylus-hit" class="stylus-hit" cx="421" cy="139" r="22" tabindex="0" role="button" aria-label="스타일러스를 드래그해 위치를 옮긴다."/>
-            </svg>
+            <div class="tonearm-svg arm-direct" id="tonearm-svg" aria-label="드래그할 수 있는 톤암">
+              <div id="arm-assembly" class="arm-assembly">
+                <div id="arm-hitline" class="arm-hitline" tabindex="0" role="slider" aria-label="톤암. 왼쪽과 오른쪽 화살표로 5초 탐색" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+              </div>
+              <div id="arm-weight" class="arm-weight"></div>
+              <div id="arm-pivot" class="arm-pivot"></div>
+              <div id="stylus-group" class="stylus-group">
+                <div id="stylus-head" class="stylus-head"></div>
+                <button id="stylus-hit" class="stylus-hit" type="button" tabindex="0" aria-label="스타일러스를 드래그해 위치를 옮긴다."></button>
+              </div>
+            </div>
           </div>
           <div class="control-deck">
             <div class="display-window">
-              <div class="display-top"><span id="side-position">SIDE A · 00%</span><span id="power-state">MOTOR OFF</span></div>
+              <div class="display-top"><span id="side-position">0%</span><span id="power-state">모터 꺼짐</span></div>
               <strong class="display-track" id="current-track" aria-live="polite">대표 음원을 불러오는 중</strong>
               <span class="display-time" id="timecode">00:00 / 00:00</span>
             </div>
             <div class="plinth-controls">
-              <button type="button" class="machine-button primary" id="motor-toggle">START</button>
-              <button type="button" class="machine-button" id="play-pause">PAUSE</button>
-              <button type="button" class="machine-button speed-button" id="speed-toggle" aria-pressed="false">33⅓</button>
-              <div class="power-cluster"><span class="power-led" id="power-led"></span><span>POWER</span></div>
+              <button type="button" class="machine-button primary" id="motor-toggle" title="모터 켜기 또는 끄기">모터 켜기</button>
+              <button type="button" class="machine-button" id="play-pause" title="재생 또는 일시정지 (Space)">재생</button>
+              <button type="button" class="machine-button speed-button" id="speed-toggle" aria-label="회전 속도" title="회전 속도 바꾸기">33⅓</button>
+              <div class="power-cluster"><span class="power-led" id="power-led"></span><span>전원</span></div>
             </div>
             <div class="volume-row">
-              <span>OUTPUT / <span id="volume-value">82</span>%</span>
-              <div class="volume-knob" id="volume-knob" role="slider" tabindex="0" aria-label="출력 음량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"></div>
+              <span>볼륨 <span id="volume-value">82</span>%</span>
+              <div class="volume-knob" id="volume-knob" role="slider" tabindex="0" aria-label="볼륨. 위아래 화살표로 조절" title="위아래 화살표로 조절" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"></div>
             </div>
             <button type="button" class="machine-button return-album" id="return-album">앨범으로 돌아가기</button>
           </div>
         </div>
-        <p class="gesture-note">VINYL DRAG: FORWARD / REWIND · STYLUS DRAG: DROP TO CUE · SPACE: PLAY / PAUSE</p>
       </div>
-      <aside class="sleeve" aria-label="앨범 순서 재생">
-        <div class="sleeve-head"><span class="sleeve-kicker">SIDE A</span><span class="sleeve-mark">9곡 · 한 면 연속 재생</span></div>
-        <div class="sleeve-title"><h2>Side A</h2><span>09 TRACKS</span></div>
+      <aside class="sleeve" aria-label="트랙 목록">
         <ol class="sleeve-list" id="sleeve-tracklist">__TRACK_ROWS__</ol>
-        <div class="sleeve-footer">
-          <button type="button" class="sleeve-play" id="album-play">앨범 순서 재생</button>
-          <span class="key-hint">SPACE PLAY · ← → 5 SEC · 1—9 CUE</span>
-        </div>
+        <button type="button" class="sleeve-play" id="album-play" title="앨범 순서 재생">앨범 순서 재생</button>
       </aside>
     </section>
     <section class="library" aria-label="음원 보관함">
       <header class="library-header">
-        <div><p class="library-kicker">SLEEVE NOTES / SOURCE LIBRARY</p><h2>Take index</h2></div>
-        <span class="section-count">MIXES · STEMS · LOCAL FILES</span>
+        <h2>음원 보관함</h2>
       </header>
-      <p class="library-intro">파일을 직접 듣거나 단독 음원을 턴테이블에 올린다. 스템 폴더는 각자 펼쳐 동기 믹서로 조절한다.</p>
       <div class="library-body">__LIBRARY__</div>
     </section>
   </main>
@@ -1029,6 +1231,8 @@ button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
 <pre id="selftest" hidden></pre>
 <script>
 const selftestMode = location.hash === "#selftest";
+const PIN_FAN_START = 36;
+const PIN_FAN_STEP = 36;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const albumTracks = [...document.querySelectorAll(".lp-metadata-track")].map((audio, index) => ({
   audio,
@@ -1058,8 +1262,8 @@ const speedButton = document.getElementById("speed-toggle");
 const returnButton = document.getElementById("return-album");
 const volumeValueDisplay = document.getElementById("volume-value");
 const numberOfTracks = albumTracks.length;
-const outerRadiusPct = 44;
-const innerRadiusPct = 21;
+const outerRadiusPct = 44.5;
+const innerRadiusPct = 21.3;
 const grooveOuterRatio = .89;
 const grooveInnerRatio = .426;
 const grooveAngle = -11.25 * Math.PI / 180;
@@ -1089,10 +1293,14 @@ let recordDragging = false;
 let lastPointerAngle = 0;
 let lastPointerTime = 0;
 let dragAngularVelocity = 0;
+let dragSamples = [];
 let volumeValue = 0.82;
 let rpmMode = 33;
 let armDragging = false;
 let armDropPoint = null;
+let armInstant = false;
+let armInstantFrame = 0;
+let armReady = false;
 let lastFrameTime = performance.now();
 let singleStartedAt = 0;
 let previousMotorBeforeSingle = false;
@@ -1130,7 +1338,7 @@ function positionNow() {
 function formatTrackLabel(index) {
   const track = albumTracks[index];
   if (!track) return "대표 음원을 불러오는 중";
-  return (track.number ? String(track.number).padStart(2, "0") + " " : "") + track.title;
+  return track.title;
 }
 
 function setActiveVolumes() {
@@ -1141,10 +1349,11 @@ function setActiveVolumes() {
 function updatePowerState() {
   const audio = activeAudio();
   const playing = !!audio && !audio.paused && !audio.ended;
-  powerLed.classList.toggle("is-on", playing);
-  powerState.textContent = motorOn ? (playing ? "MOTOR ON" : "MOTOR READY") : (inertia ? "COASTING" : "MOTOR OFF");
-  motorButton.textContent = motorOn ? "STOP" : "START";
-  playPauseButton.textContent = playing ? "PAUSE" : "PLAY";
+  powerLed.classList.toggle("is-on", motorOn);
+  powerLed.classList.toggle("is-standby", (timelineReady || singleMode) && !motorOn);
+  powerState.textContent = motorOn ? "모터 켜짐" : (inertia ? "회전 중" : "모터 꺼짐");
+  motorButton.textContent = motorOn ? "모터 끄기" : "모터 켜기";
+  playPauseButton.textContent = playing ? "일시정지" : "재생";
 }
 
 function updateSelectedTrack() {
@@ -1162,42 +1371,34 @@ function updateTonearm() {
   const recordRect = record.getBoundingClientRect();
   const stageRect = document.getElementById("record-stage").getBoundingClientRect();
   const radius = recordRect.width / 2 * (grooveOuterRatio - fraction * (grooveOuterRatio - grooveInnerRatio));
+  window.currentGrooveRadius = radius;
   const centerX = recordRect.left + recordRect.width / 2;
   const centerY = recordRect.top + recordRect.height / 2;
   const x = centerX + Math.cos(grooveAngle) * radius;
   const y = centerY + Math.sin(grooveAngle) * radius;
   const mobile = window.matchMedia("(max-width: 700px)").matches;
-  const pivotX = stageRect.left + stageRect.width * (mobile ? .96 : .744);
-  const pivotY = stageRect.top + stageRect.height * (mobile ? .12 : .123);
-  const toSvg = (clientX, clientY) => {
-    const point = armSvg.createSVGPoint();
-    point.x = clientX;
-    point.y = clientY;
-    return point.matrixTransform(armSvg.getScreenCTM().inverse());
-  };
-  const pivot = toSvg(pivotX, pivotY);
-  const stylus = toSvg(x, y);
-  for (const id of ["arm-shadow", "arm-line", "arm-fine", "arm-hitline"]) {
-    const line = document.getElementById(id);
-    line.setAttribute("x1", pivot.x.toFixed(2));
-    line.setAttribute("y1", pivot.y.toFixed(2));
-    line.setAttribute("x2", stylus.x.toFixed(2));
-    line.setAttribute("y2", stylus.y.toFixed(2));
-  }
-  for (const id of ["stylus-head", "stylus-hit"]) {
-    const head = document.getElementById(id);
-    head.setAttribute("cx", stylus.x.toFixed(2));
-    head.setAttribute("cy", stylus.y.toFixed(2));
-  }
+  const pivotX = stageRect.width * (mobile ? .9 : .744);
+  const pivotY = stageRect.height * (mobile ? .12 : .123);
+  const targetX = x - stageRect.left;
+  const targetY = y - stageRect.top;
+  const localX = targetX - pivotX;
+  const localY = targetY - pivotY;
+  const length = Math.hypot(localX, localY) || 1;
+  const angle = Math.atan2(localY, localX) * 180 / Math.PI;
+  document.getElementById("arm-assembly").style.transform =
+    `translate(${pivotX}px, ${pivotY}px) rotate(${angle}deg) scaleX(${length})`;
+  document.getElementById("stylus-group").style.transform =
+    `translate(${targetX}px, ${targetY}px)`;
   const weight = document.getElementById("arm-weight");
-  const vx = stylus.x - pivot.x;
-  const vy = stylus.y - pivot.y;
-  const length = Math.hypot(vx, vy) || 1;
-  weight.setAttribute("cx", (pivot.x - vx / length * 28).toFixed(2));
-  weight.setAttribute("cy", (pivot.y - vy / length * 28).toFixed(2));
-  const angle = Math.atan2(y - pivotY, x - pivotX) * 180 / Math.PI;
+  weight.style.transform =
+    `translate(${(pivotX - localX / length * 28 - 17).toFixed(2)}px, ${(pivotY - localY / length * 28 - 17).toFixed(2)}px)`;
+  const pivotDot = document.getElementById("arm-pivot");
+  pivotDot.style.transform = `translate(${(pivotX - 15).toFixed(2)}px, ${(pivotY - 15).toFixed(2)}px)`;
+  armSvg.classList.toggle("arm-direct", reducedMotion || armDragging || recordDragging || armInstant || !armReady);
+  armReady = true;
   document.getElementById("arm-hitline").setAttribute("aria-valuenow", position.toFixed(1));
   window.currentTonearmAngle = angle;
+  window.currentArmGeometry = { pivotX: stageRect.left + pivotX, pivotY: stageRect.top + pivotY, targetX: x, targetY: y, length, angle };
 }
 
 function updateDisplay() {
@@ -1205,16 +1406,16 @@ function updateDisplay() {
   if (singleMode) {
     const duration = Number.isFinite(singleAudio.duration) ? singleAudio.duration : 0;
     const current = Number.isFinite(singleAudio.currentTime) ? singleAudio.currentTime : 0;
-    currentTrackLabel.textContent = singleTitle || "SINGLE / LOCAL TAKE";
+    currentTrackLabel.textContent = singleTitle || "음원";
     timecode.textContent = formatTime(current) + " / " + formatTime(duration);
-    sidePosition.textContent = "7-INCH SINGLE · " + (duration ? Math.round(current / duration * 100) : 0) + "%";
+    sidePosition.textContent = "싱글 " + (duration ? Math.round(current / duration * 100) : 0) + "%";
   } else {
     const track = albumTracks[currentTrackIndex];
     const current = audio && Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
     currentTrackLabel.textContent = formatTrackLabel(currentTrackIndex);
     timecode.textContent = formatTime(current) + " / " + formatTime(track ? track.duration : 0);
     const groove = totalDuration ? Math.round(positionNow() / totalDuration * 100) : 0;
-    sidePosition.textContent = "SIDE A · GROOVE " + String(groove).padStart(2, "0") + "%";
+    sidePosition.textContent = String(groove) + "%";
   }
   updateSelectedTrack();
   updatePowerState();
@@ -1222,8 +1423,7 @@ function updateDisplay() {
 }
 
 function updateRecordVisual() {
-  record.style.setProperty("--record-angle", rotationAngle.toFixed(3) + "deg");
-  record.style.setProperty("--counter-angle", (-rotationAngle).toFixed(3) + "deg");
+  record.style.transform = "rotate(" + rotationAngle.toFixed(3) + "deg)";
 }
 
 function setAlbumPosition(position, playAfter = false) {
@@ -1327,10 +1527,9 @@ function toggleMotor() {
 
 function setSpeed(mode) {
   rpmMode = mode;
-  speedButton.textContent = mode === 45 ? "45 RPM" : "33⅓";
+  speedButton.textContent = mode === 45 ? "45" : "33⅓";
   speedButton.setAttribute("aria-pressed", mode === 45 ? "true" : "false");
-  document.getElementById("label-side").textContent =
-    (singleMode ? "SINGLE · " : "SIDE A · ") + (mode === 45 ? "45 RPM" : "33⅓");
+  speedButton.setAttribute("aria-label", "회전 속도 " + (mode === 45 ? "45" : "33⅓"));
   const audio = activeAudio();
   if (audio && motorOn) audio.playbackRate = speedMultiplier();
 }
@@ -1357,9 +1556,34 @@ function scrubByDelta(deltaDegrees, elapsedSeconds, fromPointer = false) {
   return { before, after };
 }
 
-function goToTrack(index, play = true) {
+function freezeTonearm() {
+  if (armInstantFrame) cancelAnimationFrame(armInstantFrame);
+  armInstantFrame = 0;
+  armInstant = false;
+  for (const element of [document.getElementById("arm-assembly"), document.getElementById("stylus-group"), document.getElementById("arm-weight")]) {
+    const presentation = getComputedStyle(element).transform;
+    if (presentation !== "none") {
+      const matrix = new DOMMatrix(presentation);
+      element.setAttribute("transform", `matrix(${matrix.a} ${matrix.b} ${matrix.c} ${matrix.d} ${matrix.e} ${matrix.f})`);
+    }
+  }
+  armSvg.classList.add("arm-direct");
+}
+
+function makeArmInstant() {
+  armInstant = true;
+  if (armInstantFrame) cancelAnimationFrame(armInstantFrame);
+  armInstantFrame = requestAnimationFrame(() => {
+    armInstant = false;
+    armInstantFrame = 0;
+    if (timelineReady) updateTonearm();
+  });
+}
+
+function goToTrack(index, play = true, instantArm = false) {
   if (!timelineReady || index < 0 || index >= albumTracks.length) return;
   if (singleMode) returnToAlbum(false);
+  if (instantArm) makeArmInstant();
   setAlbumPosition(albumTracks[index].offset, false);
   if (play) startMotor();
 }
@@ -1373,12 +1597,16 @@ function rebuildTimeline() {
   }
   totalDuration = offset;
   timelineReady = true;
+  const armHitline = document.getElementById("arm-hitline");
+  armHitline.setAttribute("aria-valuemin", "0");
+  armHitline.setAttribute("aria-valuemax", String(totalDuration));
   ringLayer.replaceChildren();
   pinLayer.replaceChildren();
+  const cueLineAngleDegrees = grooveAngle * 180 / Math.PI + 28;
   albumTracks.forEach((track, index) => {
     const fraction = totalDuration ? track.offset / totalDuration : 0;
     const radius = outerRadiusPct - fraction * (outerRadiusPct - innerRadiusPct);
-    const angleDegrees = -90 + index * 137.50776405003785;
+    const angleDegrees = cueLineAngleDegrees + PIN_FAN_START + index * PIN_FAN_STEP;
     const angle = angleDegrees * Math.PI / 180;
     const x = 50 + radius * Math.cos(angle);
     const y = 50 + radius * Math.sin(angle);
@@ -1393,17 +1621,28 @@ function rebuildTimeline() {
     pin.type = "button";
     pin.className = "track-pin";
     pin.dataset.trackIndex = String(index);
+    pin.dataset.num = String(index + 1);
     pin.dataset.radius = radius.toFixed(4);
     pin.dataset.angle = angleDegrees.toFixed(4);
     pin.style.setProperty("--pin-x", x.toFixed(4) + "%");
     pin.style.setProperty("--pin-y", y.toFixed(4) + "%");
-    const label = formatTrackLabel(index);
-    pin.title = label + " · " + formatTime(track.duration);
-    pin.setAttribute("aria-label", label + " · " + formatTime(track.duration));
-    pin.innerHTML = '<span class="pin-glint"></span><span class="sr-only">' + escapeText(label) + '</span>';
+    const label = (index + 1) + "번 " + track.title;
+    const tooltip = label + ", " + formatTime(track.duration);
+    pin.title = tooltip;
+    pin.setAttribute("aria-label", tooltip);
+    pin.innerHTML = '<span class="sr-only">' + escapeText(label) + '</span>';
+    const highlightPin = value => {
+      const ring = ringLayer.querySelector(`[data-track-index="${index}"]`);
+      if (ring) ring.classList.toggle("is-highlight", value);
+      pin.classList.toggle("is-highlight", value);
+    };
+    pin.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") highlightPin(true); });
+    pin.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") highlightPin(false); });
+    pin.addEventListener("focus", () => highlightPin(true));
+    pin.addEventListener("blur", () => highlightPin(false));
     pin.addEventListener("click", event => {
       event.stopPropagation();
-      goToTrack(index, true);
+      goToTrack(index, true, event.detail === 0 && !selftestMode);
     });
     pinLayer.appendChild(pin);
     const row = trackRows[index];
@@ -1456,21 +1695,23 @@ trackRows.forEach((row, index) => {
       node.classList.toggle("is-highlight", value && Number(node.dataset.trackIndex) === index);
     });
   };
-  row.addEventListener("pointerenter", () => highlight(true));
-  row.addEventListener("pointerleave", () => highlight(false));
+  row.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") highlight(true); });
+  row.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") highlight(false); });
   row.addEventListener("focus", () => highlight(true));
   row.addEventListener("blur", () => highlight(false));
-  row.addEventListener("click", () => goToTrack(index, true));
+  row.addEventListener("click", event => goToTrack(index, true, event.detail === 0));
 });
 
 const tracklist = document.getElementById("sleeve-tracklist");
 tracklist.addEventListener("pointerover", event => {
+  if (event.pointerType !== "mouse") return;
   const row = event.target.closest(".sleeve-track");
   if (!row) return;
   const index = Number(row.dataset.trackIndex);
   document.querySelectorAll(".track-pin, .track-ring").forEach(node => node.classList.toggle("is-highlight", Number(node.dataset.trackIndex) === index));
 });
 tracklist.addEventListener("pointerout", event => {
+  if (event.pointerType !== "mouse") return;
   if (event.relatedTarget && event.currentTarget.contains(event.relatedTarget)) return;
   document.querySelectorAll(".track-pin, .track-ring").forEach(node => node.classList.remove("is-highlight"));
 });
@@ -1483,6 +1724,7 @@ function returnToAlbum(resume = true) {
   singleMode = false;
   plinth.classList.remove("single-mode");
   document.getElementById("label-title").textContent = "기계가 아닙니다";
+  document.getElementById("label-side").textContent = "Side A";
   setSpeed(previousRpmBeforeSingle);
   motorOn = false;
   braking = false;
@@ -1504,8 +1746,9 @@ document.querySelectorAll(".load-single").forEach(button => {
     singleAudio.pause();
     singleMode = true;
     plinth.classList.add("single-mode");
-    singleTitle = button.dataset.discTitle || "SINGLE";
+    singleTitle = button.dataset.discTitle || "음원";
     document.getElementById("label-title").textContent = singleTitle;
+    document.getElementById("label-side").textContent = "싱글";
     singleAudio.src = button.dataset.src;
     singleAudio.load();
     singleAudio.currentTime = 0;
@@ -1523,6 +1766,9 @@ document.getElementById("album-play").addEventListener("click", () => {
 motorButton.addEventListener("click", toggleMotor);
 playPauseButton.addEventListener("click", togglePlayPause);
 speedButton.addEventListener("click", () => setSpeed(rpmMode === 33 ? 45 : 33));
+window.addEventListener("resize", () => {
+  if (timelineReady) updateDisplay();
+});
 
 const volumeKnob = document.getElementById("volume-knob");
 function setVolume(value) {
@@ -1560,8 +1806,23 @@ volumeKnob.addEventListener("keydown", event => {
 setVolume(volumeValue);
 
 let lastRecordPointer = null;
+function averageRecentAngularVelocity(now) {
+  if (dragSamples.length < 2) return dragAngularVelocity;
+  const cutoff = now - 80;
+  let firstIndex = dragSamples.findIndex(sample => sample.time >= cutoff);
+  if (firstIndex < 0) return 0;
+  if (firstIndex > 0) firstIndex -= 1;
+  const first = dragSamples[firstIndex];
+  const last = dragSamples[dragSamples.length - 1];
+  const elapsed = (last.time - first.time) / 1000;
+  return elapsed > 0 ? (last.angle - first.angle) / elapsed : 0;
+}
 record.addEventListener("pointerdown", event => {
+  if (recordDragging) return;
   if (event.target.closest(".track-pin")) return;
+  freezeTonearm();
+  inertia = false;
+  braking = false;
   recordDragging = true;
   record.classList.add("is-dragging");
   try { record.setPointerCapture(event.pointerId); } catch (_) {}
@@ -1570,6 +1831,7 @@ record.addEventListener("pointerdown", event => {
   lastPointerTime = performance.now();
   lastRecordPointer = event.pointerId;
   dragAngularVelocity = 0;
+  dragSamples = [{ time: lastPointerTime, angle: rotationAngle }];
 });
 record.addEventListener("pointermove", event => {
   if (!recordDragging || event.pointerId !== lastRecordPointer) return;
@@ -1581,17 +1843,25 @@ record.addEventListener("pointermove", event => {
   const now = performance.now();
   const elapsed = Math.max(.016, (now - lastPointerTime) / 1000);
   if (Math.abs(delta) > .01) {
-    dragAngularVelocity = delta / elapsed;
     scrubByDelta(delta, elapsed, true);
+    dragSamples.push({ time: now, angle: rotationAngle });
+    while (dragSamples.length > 2 && dragSamples[1].time < now - 120) dragSamples.shift();
+    dragAngularVelocity = averageRecentAngularVelocity(now);
   }
   lastPointerAngle = angle;
   lastPointerTime = now;
 });
 function releaseRecordDrag() {
   if (!recordDragging) return;
+  dragAngularVelocity = averageRecentAngularVelocity(performance.now());
   recordDragging = false;
   record.classList.remove("is-dragging");
-  if (Math.abs(dragAngularVelocity) > 8) {
+  if (reducedMotion) {
+    inertia = false;
+    rotationVelocity = motorOn ? nominalAngularSpeed33 * speedMultiplier() : 0;
+    const audio = activeAudio();
+    if (audio && !motorOn) audio.pause();
+  } else if (Math.abs(dragAngularVelocity) > 8) {
     inertia = true;
     inertiaStartedAt = performance.now();
     inertiaVelocity = Math.abs(dragAngularVelocity);
@@ -1628,6 +1898,7 @@ function setArmDrop(point) {
 function beginArmDrag(event) {
   event.preventDefault();
   event.stopPropagation();
+  freezeTonearm();
   armDragging = true;
   armDropPoint = null;
   document.getElementById("stylus-head").classList.remove("lifted");
@@ -1668,6 +1939,7 @@ for (const armTarget of [document.getElementById("stylus-hit"), document.getElem
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       const delta = event.key === "ArrowRight" ? 5 : -5;
+      makeArmInstant();
       if (singleMode) setSinglePosition(singleAudio.currentTime + delta);
       else setAlbumPosition(positionNow() + delta, false);
     } else if (event.key === "Enter" || event.key === " ") {
@@ -1680,33 +1952,26 @@ for (const armTarget of [document.getElementById("stylus-hit"), document.getElem
 document.addEventListener("keydown", event => {
   const target = event.target;
   if (target.matches("input, textarea, select, audio, [contenteditable='true'], [role='slider']")) return;
-  if (event.code === "Space" && !target.closest("button")) {
+  if (event.code === "Space" && !target.closest("button, summary, [role='button']")) {
     event.preventDefault();
     togglePlayPause();
   } else if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && !target.closest("[role='slider']")) {
     event.preventDefault();
     const delta = event.key === "ArrowLeft" ? -5 : 5;
+    makeArmInstant();
     if (singleMode) setSinglePosition(singleAudio.currentTime + delta);
     else setAlbumPosition(positionNow() + delta, false);
   } else if (/^[1-9]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) {
     const index = Number(event.key) - 1;
     if (index < albumTracks.length) {
       event.preventDefault();
-      goToTrack(index, true);
+      goToTrack(index, true, true);
     }
   }
 });
 
 function setSingleDragPosition(position) {
   if (singleMode) setSinglePosition(position);
-}
-
-function updateMeterAndPins() {
-  if (!timelineReady) return;
-  const position = singleMode ? (Number.isFinite(singleAudio.duration) && singleAudio.duration > 0 ? singleAudio.currentTime / singleAudio.duration * totalDuration : 0) : positionNow();
-  document.getElementById("arm-hitline").setAttribute("aria-valuemin", "0");
-  document.getElementById("arm-hitline").setAttribute("aria-valuemax", String(totalDuration));
-  document.getElementById("arm-hitline").setAttribute("aria-valuenow", position.toFixed(2));
 }
 
 function animationFrame(now) {
@@ -1725,9 +1990,17 @@ function animationFrame(now) {
       rotationVelocity = nominal * ramp;
     }
     const audio = activeAudio();
-    if (audio && !audio.paused && !recordDragging) {
-      const motorRamp = inertia ? 1 : ramp;
-      audio.playbackRate = speedMultiplier() * (reducedMotion ? 1 : .5 + .5 * motorRamp);
+    if (audio && !recordDragging) {
+      if (inertia && !reducedMotion) {
+        if (rotationVelocity <= 0) {
+          audio.pause();
+        } else {
+          audio.playbackRate = clamp(rotationVelocity / nominal * speedMultiplier(), .25, 4);
+          if (audio.paused) audio.play().catch(() => {});
+        }
+      } else if (!audio.paused) {
+        audio.playbackRate = speedMultiplier() * (reducedMotion ? 1 : .5 + .5 * ramp);
+      }
     }
   } else if (braking) {
     const progress = clamp((now - brakeStartedAt) / 720, 0, 1);
@@ -1769,11 +2042,9 @@ function animationFrame(now) {
     rotationAngle += rotationVelocity * dt;
     updateRecordVisual();
   }
-  if (!reducedMotion && timelineReady) updateTonearm();
-  updateMeterAndPins();
   requestAnimationFrame(animationFrame);
 }
-requestAnimationFrame(animationFrame);
+if (!selftestMode) requestAnimationFrame(animationFrame);
 
 function addMixerSync() {
   document.querySelectorAll(".mixer").forEach(mixer => {
@@ -1864,7 +2135,7 @@ function addMixerSync() {
     }, 250));
   });
 }
-addMixerSync();
+if (!selftestMode) addMixerSync();
 
 async function runSelftest() {
   const results = [];
@@ -1878,11 +2149,11 @@ async function runSelftest() {
       await new Promise(resolve => setTimeout(resolve, 100));
     }
   };
-  const simulateRecordDrag = degrees => {
+  const simulateRecordDrag = async degrees => {
     const before = positionNow();
     const rect = record.getBoundingClientRect();
     const radius = rect.width * .32;
-    const steps = Math.max(1, Math.round(Math.abs(degrees) / 45));
+    const steps = Math.max(1, Math.round(Math.abs(degrees) / 22.5));
     const pointerId = 77;
     const send = (type, angle, buttons) => {
       const radians = angle * Math.PI / 180;
@@ -1900,14 +2171,18 @@ async function runSelftest() {
     };
     send("pointerdown", 0, 1);
     for (let step = 1; step <= steps; step++) {
+      await new Promise(resolve => setTimeout(resolve, 16));
       send("pointermove", degrees * step / steps, 1);
     }
     send("pointerup", degrees, 0);
+    const releaseInertia = inertia;
+    const releaseDirection = inertiaDirection;
+    const releaseVelocity = dragAngularVelocity;
     for (const track of albumTracks) track.audio.pause();
     motorOn = false;
     braking = false;
     inertia = false;
-    return { before, after: positionNow() };
+    return { before, after: positionNow(), releaseInertia, releaseDirection, releaseVelocity };
   };
   try {
     await waitForMetadata();
@@ -1916,6 +2191,26 @@ async function runSelftest() {
     const sleeveWidth = document.querySelector(".sleeve").getBoundingClientRect().width;
     check("responsive viewport width", document.documentElement.scrollWidth <= window.innerWidth,
       `inner=${window.innerWidth}; document=${document.documentElement.scrollWidth}; shell=${shellWidth.toFixed(1)}; plinth=${plinthWidth.toFixed(1)}; sleeve=${sleeveWidth.toFixed(1)}`);
+    const geometry = window.currentArmGeometry;
+    const pivotRect = document.getElementById("arm-pivot").getBoundingClientRect();
+    const stylusRect = document.getElementById("stylus-head").getBoundingClientRect();
+    const pivotError = Math.hypot(
+      geometry.pivotX - (pivotRect.left + pivotRect.width / 2),
+      geometry.pivotY - (pivotRect.top + pivotRect.height / 2)
+    );
+    const stylusCenterX = stylusRect.left + stylusRect.width / 2;
+    const stylusCenterY = stylusRect.top + stylusRect.height / 2;
+    const stylusError = Math.hypot(
+      geometry.targetX - stylusCenterX,
+      geometry.targetY - stylusCenterY
+    );
+    const shaftRect = document.getElementById("arm-assembly").getBoundingClientRect();
+    const radians = geometry.angle * Math.PI / 180;
+    const expectedWidth = Math.abs(Math.cos(radians)) * geometry.length + Math.abs(Math.sin(radians));
+    const expectedHeight = Math.abs(Math.sin(radians)) * geometry.length + Math.abs(Math.cos(radians));
+    const shaftError = Math.max(Math.abs(shaftRect.width - expectedWidth), Math.abs(shaftRect.height - expectedHeight));
+    check("tonearm shaft joins its pivot and stylus", pivotError < 2 && stylusError < 2 && shaftError < 2,
+      `pivot=${pivotError.toFixed(1)}px; stylus=${stylusError.toFixed(1)}px; shaft=${shaftError.toFixed(1)}px`);
     const label = document.getElementById("record-label");
     const labelTitle = document.getElementById("label-title");
     const spindle = label.querySelector(".spindle");
@@ -1933,32 +2228,103 @@ async function runSelftest() {
     const durationsOk = albumTracks.length === 9 && albumTracks.every(track => track.duration > 0);
     check("nine representative durations > 0", durationsOk, albumTracks.map(track => formatTime(track.duration)).join(", "));
     const pins = [...document.querySelectorAll(".track-pin")];
+    const pinsOutsideRecord = pins.length === 9 && pins.every(pin => !record.contains(pin));
+    check("pins are outside the rotating element", pinsOutsideRecord, `outside=${pins.filter(pin => !record.contains(pin)).length}/${pins.length}`);
+    const centersBeforeSpin = pins.map(pin => {
+      const rect = pin.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    });
+    const savedRotation = rotationAngle;
+    rotationAngle += nominalAngularSpeed33 * 2;
+    updateRecordVisual();
+    await new Promise(resolve => setTimeout(resolve, 16));
+    const maxPinMovement = Math.max(0, ...pins.map((pin, index) => {
+      const rect = pin.getBoundingClientRect();
+      return Math.hypot(rect.left + rect.width / 2 - centersBeforeSpin[index].x, rect.top + rect.height / 2 - centersBeforeSpin[index].y);
+    }));
+    rotationAngle = savedRotation;
+    updateRecordVisual();
+    check("pin centers stay fixed through two seconds of motor rotation", maxPinMovement < 1, `maximum movement=${maxPinMovement.toFixed(3)}px`);
     const radii = pins.map(pin => Number(pin.dataset.radius));
     const pinOk = pins.length === 9 && radii.every((radius, index) => index === 0 || radius < radii[index - 1]);
     check("nine pins with monotonically decreasing radii", pinOk, radii.map(value => value.toFixed(3)).join(" > "));
-    const angles = pins.map(pin => (Number(pin.dataset.angle) % 360 + 360) % 360).sort((a, b) => a - b);
-    const angleGaps = angles.map((angle, index) => ((angles[(index + 1) % angles.length] - angle + 360) % 360));
-    const angleGap = Math.min(...angleGaps);
-    const anglesOk = pins.length === 9 && new Set(angles.map(angle => angle.toFixed(3))).size === 9 && angleGap >= 15;
-    check("nine pin angles are distinct and spread", anglesOk, `minimum circular gap=${angleGap.toFixed(2)}°`);
-    if (timelineReady && pins.length >= 4) {
+    const angles = pins.map(pin => Number(pin.dataset.angle));
+    const cueLine = grooveAngle * 180 / Math.PI + 28;
+    const uniqueAngles = new Set(angles.map(angle => angle.toFixed(3))).size === 9;
+    const alternatingAngles = angles.every((angle, index) => Math.abs(angle - (cueLine + PIN_FAN_START + index * PIN_FAN_STEP)) < .001);
+    const anglesOk = pins.length === 9 && uniqueAngles && alternatingAngles;
+    check("pin angles fan out from the arm cue line and remain distinct", anglesOk,
+      `${angles.map(angle => (angle - cueLine).toFixed(2)).join("°, ")}° from cue line`);
+    const hitTargets = pins.map(pin => {
+      const rect = pin.getBoundingClientRect();
+      const hitWidth = Number.parseFloat(getComputedStyle(pin, "::before").width);
+      const hitHeight = Number.parseFloat(getComputedStyle(pin, "::before").height);
+      return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+        radius: Math.min(hitWidth, hitHeight) / 2,
+        width: hitWidth,
+        height: hitHeight
+      };
+    });
+    const circleOverlapShare = (a, b) => {
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      const radius = Math.min(a.radius, b.radius);
+      if (distance >= a.radius + b.radius) return 0;
+      const area = a.radius ** 2 * Math.acos((distance ** 2 + a.radius ** 2 - b.radius ** 2) / (2 * distance * a.radius)) +
+        b.radius ** 2 * Math.acos((distance ** 2 + b.radius ** 2 - a.radius ** 2) / (2 * distance * b.radius)) -
+        .5 * Math.sqrt(Math.max(0, (-distance + a.radius + b.radius) * (distance + a.radius - b.radius) * (distance - a.radius + b.radius) * (distance + a.radius + b.radius)));
+      return area / (Math.PI * radius ** 2);
+    };
+    let maxHitOverlap = 0;
+    let maxHitOverlapPair = "";
+    for (let left = 0; left < hitTargets.length; left++) {
+      for (let right = left + 1; right < hitTargets.length; right++) {
+        const overlap = circleOverlapShare(hitTargets[left], hitTargets[right]);
+        if (overlap > maxHitOverlap) {
+          maxHitOverlap = overlap;
+          maxHitOverlapPair = `${left + 1}/${right + 1}, distance=${Math.hypot(hitTargets[left].x - hitTargets[right].x, hitTargets[left].y - hitTargets[right].y).toFixed(1)}px`;
+        }
+      }
+    }
+    const hitAreasOk = hitTargets.every(target => target.width >= 28 && target.height >= 28) && maxHitOverlap <= .3;
+    check("pin hit areas are at least 28px and overlap at most 30%", hitAreasOk, `minimum=${Math.min(...hitTargets.map(target => Math.min(target.width, target.height))).toFixed(0)}px; maximum overlap=${(maxHitOverlap * 100).toFixed(1)}% between ${maxHitOverlapPair}`);
+    if (timelineReady && pins.length >= 6) {
+      const cueStart = performance.now();
       pins[3].click();
+      await new Promise(resolve => setTimeout(resolve, 50));
+      pins[5].click();
+      const cueElapsed = performance.now() - cueStart;
       for (const track of albumTracks) track.audio.pause();
       motorOn = false;
       braking = false;
-      const startPosition = albumTracks[3].offset;
+      inertia = false;
+      const trackSixStart = albumTracks[5].offset;
       const pinPosition = positionNow();
-      const pinOk = currentTrackIndex === 3 && Math.abs(pinPosition - startPosition) < .5;
-      check("pin 4 selects track 4 at its start", pinOk, `track=${currentTrackIndex + 1}; offset=${pinPosition.toFixed(3)} / ${startPosition.toFixed(3)}`);
+      const recordRadius = record.getBoundingClientRect().width / 2;
+      const expectedRadius = recordRadius * (grooveOuterRatio - trackSixStart / totalDuration * (grooveOuterRatio - grooveInnerRatio));
+      const observedRadius = window.currentGrooveRadius;
+      const transitionDuration = parseFloat(getComputedStyle(document.getElementById("arm-assembly")).transitionDuration) * 1000;
+      const transitionOk = reducedMotion ? transitionDuration < 1 : transitionDuration > 0 && transitionDuration <= 300;
+      const cueOk = currentTrackIndex === 5 && Math.abs(pinPosition - trackSixStart) < .5 &&
+        Math.abs(observedRadius - expectedRadius) < 1 && cueElapsed < 100 && transitionOk;
+      check("pin 4 then pin 6 retargets the arm within 100ms", cueOk,
+        `track=${currentTrackIndex + 1}; radius=${observedRadius.toFixed(2)}/${expectedRadius.toFixed(2)}px; clicks=${cueElapsed.toFixed(1)}ms; arm transition=${transitionDuration.toFixed(0)}ms`);
       const angleStart = window.currentTonearmAngle;
-      const forward = simulateRecordDrag(360);
+      const forward = await simulateRecordDrag(360);
       const angleForward = window.currentTonearmAngle;
       const forwardOk = Math.abs((forward.after - forward.before) - 1.8) <= .5;
       check("one dragged forward revolution advances about 1.8 s", forwardOk, `${(forward.after - forward.before).toFixed(3)} s`);
-      const backward = simulateRecordDrag(-180);
+      const forwardReleaseOk = forward.releaseInertia && forward.releaseDirection === 1 && forward.releaseVelocity > 0;
+      check("forward release momentum keeps its direction", forwardReleaseOk,
+        `velocity=${forward.releaseVelocity.toFixed(1)}deg/s; direction=${forward.releaseDirection}`);
+      const backward = await simulateRecordDrag(-180);
       const angleBackward = window.currentTonearmAngle;
       const backwardOk = Math.abs((backward.after - backward.before) + .9) <= .5;
       check("half dragged reverse revolution seeks back about 0.9 s", backwardOk, `${(backward.after - backward.before).toFixed(3)} s`);
+      const backwardReleaseOk = backward.releaseInertia && backward.releaseDirection === -1 && backward.releaseVelocity < 0;
+      check("reverse release momentum keeps its direction", backwardReleaseOk,
+        `velocity=${backward.releaseVelocity.toFixed(1)}deg/s; direction=${backward.releaseDirection}`);
       const armForwardDelta = angleForward - angleStart;
       const armReverseDelta = angleBackward - angleForward;
       const armOk = Math.sign(armForwardDelta) === -Math.sign(armReverseDelta) &&
@@ -1974,13 +2340,16 @@ async function runSelftest() {
   selftestOutput.hidden = false;
   selftestOutput.textContent =
     (failed.length ? "SELFTEST FAIL" : "SELFTEST PASS") + String.fromCharCode(10) +
-    results.map(result => (result.passed ? "PASS" : "FAIL") + " · " + result.name + " · " + result.detail).join(String.fromCharCode(10));
+    results.map(result => (result.passed ? "PASS" : "FAIL") + " | " + result.name + " | " + result.detail).join(String.fromCharCode(10));
   for (const track of albumTracks) track.audio.pause();
   motorOn = false;
   braking = false;
   selftestFinished = true;
   mixerSyncTimers.forEach(timer => clearInterval(timer));
+  freezeTonearm();
+  armInstant = true;
   updateDisplay();
+  armInstant = false;
   if (selftestMode) {
     document.activeElement?.blur();
     document.documentElement.style.scrollBehavior = "auto";
@@ -1988,9 +2357,11 @@ async function runSelftest() {
   }
 }
 if (selftestMode) {
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
   selftestOutput.hidden = false;
   selftestOutput.textContent = "SELFTEST RUNNING";
-  window.addEventListener("load", () => setTimeout(runSelftest, 0), { once: true });
+  setTimeout(runSelftest, 0);
 }
 </script>
 </body>
