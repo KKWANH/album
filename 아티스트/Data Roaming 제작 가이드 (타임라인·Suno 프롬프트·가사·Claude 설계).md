@@ -1,5 +1,5 @@
 # 『Data Roaming』 제작 가이드 (타임라인·Suno 프롬프트·가사·Claude 설계)
-작성: 2026-12-10 Devin (외부 리뷰어) | 확정본
+작성: 2026-12-10 Devin (외부 리뷰어) | 가사 리라이팅 완결본
 
 이 문서는 『Data Roaming』 9곡 전 트랙의 **타임라인별 사운드 전개**, **Suno 프롬프트(스케치용)**, **완성 가사**, **Claude용 REAPER 트랙 설계**를 총망라한 마스터 문서다.
 
@@ -16,13 +16,16 @@
 - `1:15~1:30`: [Transition] 로우패스 필터로 먹먹해지며 02번 골목(고물)으로 연결.
 
 ### Suno Prompt
+- **Style of Music**: `lo-fi indietronica, minimal electronic pulse, ambient tape warmth, analog juno synth motif, 105 BPM, walking footsteps rhythm, melodic, atmospheric, no vocals, instrumental intro`
+- **Exclude Styles**: `female vocals, male vocals, singing, autotune, loud drums, edm drop, commercial pop, bright acoustic guitar, heavy distortion, trap beat`
+- **Lyrics & Metatags**:
 ```text
-Style: lo-fi indietronica, minimal electronic pulse, ambient tape warmth, analog synth motif, walking footsteps rhythm, melodic, atmospheric, no vocals, instrumental intro, 105 BPM
+[Instrumental]
 
 [Intro - Field Recording, Earphone Plug Click, Footsteps Loop]
-[Theme - Warm Analog Synth Lead, Clean Electric Guitar Motif]
-[Groove - Minimal Electronic Beat, Sub Bassline]
-[Outro - Lowpass Filter Fade, Seamless Transition]
+[Theme - Warm Analog Synth Lead, Clean Electric Guitar Motif, 105 BPM]
+[Groove - Minimal Electronic Beat, Warm Sine Sub Bassline]
+[Outro - Lowpass Filter Fade, Muffled Transition]
 ```
 
 ### Claude용 REAPER 트랙 구성
@@ -47,32 +50,35 @@ Style: lo-fi indietronica, minimal electronic pulse, ambient tape warmth, analog
 - `2:50~3:30`: [Outro] 기타 피드백 노이즈가 살짝 감돌며 페이드아웃.
 
 ### Suno Prompt & 가사
+- **Style of Music**: `bedroom shoegaze, slowcore, dreamy indie rock, melancholic warm clean 335 electric guitar, deep low octave male vocals, unique tension chord progression, subtle dissonance, nostalgic tape hiss, intimate, 98 BPM`
+- **Exclude Styles**: `female vocals, high pitch singing, belt vocals, commercial pop, bright acoustic guitar, power chords, edm, autotune, dramatic vibrato, upbeat tempo`
+- **Lyrics & Metatags**:
 ```text
-Style: bedroom shoegaze, slowcore, dreamy indie rock, melancholic warm clean guitar, deep male low octave vocals, unique chord progression, subtle dissonance, nostalgic tape, 98 BPM
-
-[Intro - Clean 335 Electric Guitar Arpeggio, Subtle Spring Reverb]
+[Intro - Clean 335 Electric Guitar Arpeggio, Subtle Spring Reverb, 98 BPM]
 
 [Verse 1 - Low Muffled Male Vocals, Brush Drums]
-비에 젖은 합판 모서리
-테이프로 감아둔 서랍장
-누가 쓰다 버렸을까
-여기 서서 몇 날 며칠째
-
-[Verse 2]
-가로등은 깜빡거리고
-페인트 벗겨진 철제 의자
-주인 없는 골목길에
-나란히 벽에 기대어
+나를 닮은 고물아
+코드 뽑아도 웃던 놈아
+새것들 사이에 세워 두면
+넌 제일 먼저 꺼졌지
 
 [Chorus - Warm Shoegaze Guitars, Doubled Low Vocals]
-녹이 슨 나사 하나
-덜컹거리는 다리
-아직 쓸 만한데
-아무도 안 가져가네
+쓸모로 사랑하면
+다 버려지는 거야
+쓸모가 없어서
+난 너를 오래 썼어
 
-[Bridge - Dissonant Guitar Chords, Floating Synth]
-먼지 쌓인 유리판 위로
-빗방울만 굴러가고
+[Verse 2 - Soft P-Bass, Ambient String Pad]
+먼지 쌓인 모서리
+테이프로 감아둔 서랍장
+비가 내리기 시작하는데
+너는 아직 거기 있네
+
+[Chorus]
+쓸모로 사랑하면
+다 버려지는 거야
+쓸모가 없어서
+난 너를 오래 썼어
 
 [Outro - Fading Guitar Feedback, Slow Brush Drums]
 ```
@@ -100,37 +106,43 @@ Style: bedroom shoegaze, slowcore, dreamy indie rock, melancholic warm clean gui
 - `2:50~3:05`: [Outro] 베이스 리프와 하이햇만 남고 스르륵 페이드.
 
 ### Suno Prompt & 가사
+- **Style of Music**: `acid jazz, nu-jazz, cool funk groove, tight energetic bassline, catchy brass synth hook, nonchalant deep male vocals, urban midnight atmosphere, driving acoustic funk drums, 118 BPM`
+- **Exclude Styles**: `female vocals, high belting vocals, aggressive rock singing, metal, heavy distortion, edm drop, cheesy pop, dramatic vibrato, slow ballad`
+- **Lyrics & Metatags**:
 ```text
-Style: acid jazz, nu-jazz, cool funk groove, tight energetic bassline, catchy brass synth hook, nonchalant male vocals, urban midnight atmosphere, driving drums, 118 BPM
-
-[Intro - Tight Funk Drum Beat, Octave Bassline Groove]
+[Intro - Tight Funk Drum Beat, Octave Bassline Groove, 118 BPM]
 [Instrumental Hook - Catchy Brass Synth Riff]
 
 [Verse 1 - Nonchalant Rhythmic Male Vocals]
-신호등이 세 번 바뀌고
-트램 바퀴는 쇠를 긁네
-다들 어디로 뛰어가는지
-외투 깃을 바짝 올리고
+신호등 빨간 불.
+초록 불. 다시 빨간 불.
+사람들 코트 깃 세우고 빠르게 지나쳐.
+누가 나를 툭 치고 가.
+미안하단 말도 없이.
 
 [Chorus - Driving Acid Jazz Groove, Vocal Double]
-광장 한가운데 서서
-가방끈만 고쳐 맨다
-불빛은 번쩍거리는데
-발걸음은 반대로 가네
+광장 한복판.
+나만 멈춰 있어.
+갈 데도 없으면서
+발걸음만 빨라.
+가방끈 꽉 쥐고.
 
-[Instrumental Break - Synth & Brass Riff]
+[Instrumental Break - Synth & Brass Riff Solo]
 
 [Verse 2]
-시계탑은 열두 시 반
-흩어지는 그림자들
-물어보는 사람도 없고
-바쁜 척 길을 건너네
+시계탑 열두 시 반.
+트램 선로 삐걱거리는 소리.
+다들 어디 가는지 안 묻잖아.
+나도 안 궁금해.
+주머니에 손 찔러 넣고.
+그냥 지나쳐.
 
-[Chorus]
-광장 한가운데 서서
-가방끈만 고쳐 맨다
-불빛은 번쩍거리는데
-발걸음은 반대로 가네
+[Chorus - Tight Groove, Punchy Brass]
+광장 한복판.
+나만 멈춰 있어.
+갈 데도 없으면서
+발걸음만 빨라.
+가방끈 꽉 쥐고.
 
 [Outro - Fading Bassline, Hi-hat Ticks]
 ```
@@ -156,11 +168,14 @@ Style: acid jazz, nu-jazz, cool funk groove, tight energetic bassline, catchy br
 - `2:10~2:40`: [Escape] 클럽을 벗어나며 모토릭 걸음걸이 비트만 남고 정돈.
 
 ### Suno Prompt
+- **Style of Music**: `krautrock, motorik beat, driving electronic synth pulse, dark nightlife techno texture, sub bass kick bleed, distorted robot voice fragments, hypnotic, tense, instrumental, 130 BPM`
+- **Exclude Styles**: `male singing, female singing, pop melodies, acoustic instruments, warm ballad, uplifting chords, cheesy synthwave, electric guitar solo`
+- **Lyrics & Metatags**:
 ```text
-Style: krautrock, motorik beat, driving electronic synth pulse, dark nightlife techno texture, sub bass kick bleed, distorted voice fragments, hypnotic, tense, instrumental, 130 BPM
+[Instrumental]
 
-[Intro - 8-beat Motorik Drums, Hypnotic Synth Bass Pulse]
-[Build - Strobe Gate Synth FX, Voice Echoes: "Open Late", "Geöffnet"]
+[Intro - 8-beat Driving Motorik Drums, Hypnotic Analog Synth Pulse, 130 BPM]
+[Build - Strobe Gate Synth FX, Glitched Female Robot Voice: "Open Late", "Geöffnet"]
 [Section - Heavy Muffled Club Sub-Bass Bleed, Gritty Neon Arp]
 [Peak - Glitch Synth Swells, Panning Voices: "No Photos", "Eingang", "Späti"]
 [Outro - Fading Club Noise, Steady Footstep Motorik Beat]
@@ -187,28 +202,33 @@ Style: krautrock, motorik beat, driving electronic synth pulse, dark nightlife t
 - `2:45~3:20`: [Outro] Rhodes 아르페지오 페이드아웃 후 카세트 데크 '딸깍' 정지음.
 
 ### Suno Prompt & 가사
+- **Style of Music**: `slow neo-soul, atmospheric dreampop ballad, warm rhodes piano, mellow clean guitar, late night outdoor cafe, melancholic soft male vocals, plate reverb, vinyl hiss, 76 BPM`
+- **Exclude Styles**: `female vocals, high-pitched vocals, loud drums, rock guitar, fast tempo, edm, autotune, bright pop, dramatic vocal runs, heavy synth`
+- **Lyrics & Metatags**:
 ```text
-Style: slow neo-soul, atmospheric dreampop ballad, warm rhodes piano, mellow clean guitar, late night outdoor cafe, melancholic soft male vocals, plate reverb, vinyl hiss, 76 BPM
+[Intro - Mellow Rhodes Chords, Subtle Vinyl Crackle, 76 BPM]
 
-[Intro - Mellow Rhodes Chords, Subtle Vinyl Crackle]
+[Verse 1 - Intimate Soft Low Male Vocals, Slow Rimshot Beat]
+맥주잔 밑에 냅킨이 달라붙었어.
+미지근해.
+손가락 끝은 시려운데.
+유리창 안쪽 테이블,
+쟤네는 뭐가 저렇게 웃길까.
 
-[Verse 1 - Intimate Soft Low Vocals, Slow Rimshot Beat]
-철제 의자 끄는 소리
-노란 가로등 불빛 아래
-주문한 건 벌써 식었고
-잔 밑에 물방울만 맺히네
-
-[Verse 2]
-유리창 너머 저 안에는
-웃고 떠드는 사람들
-벽 하나를 사이에 두고
-바람만 테이블을 스치네
+[Verse 2 - Gentle Electric Bass, Soft Brush Swirl]
+말 한마디 안 섞고
+두 시간째 여기.
+웨이터도 이젠 안 와.
+코트 단추 끝까지 잠그고.
+의자 쇠 냄새.
 
 [Chorus - Atmospheric Dreampop Swell, Gentle Guitars]
-아무도 묻지 않고
-아무도 쳐다보지 않는
-가장 좋은 자리에 앉아
-혼자 밤을 비워내네
+더 시킬 것도 없는데
+일어나기 싫다.
+바람 불면
+빈 잔만 덜컹거려.
+아무도 안 쳐다봐.
+제일 좋은 자린데.
 
 [Outro - Rhodes Solo, Cassette Tape Stop Click]
 ```
@@ -235,34 +255,41 @@ Style: slow neo-soul, atmospheric dreampop ballad, warm rhodes piano, mellow cle
 - `2:50~3:10`: [Outro] 절정에서 쾅 멈추고 긴 기타 리버브 잔향만 남음.
 
 ### Suno Prompt & 가사
+- **Style of Music**: `indie rock, dreampop, building shoegaze guitars, dynamic emotional contrast, steady midtempo drums, nonchalant yet aching deep male vocals, wall of sound, 112 BPM`
+- **Exclude Styles**: `female vocals, screamo, pop punk, upbeat bubblegum, dramatic vibrato, acoustic folk, autotune, dance beat`
+- **Lyrics & Metatags**:
 ```text
-Style: indie rock, dreampop, building shoegaze guitars, dynamic emotional contrast, steady midtempo drums, nonchalant yet aching male vocals, wall of sound, 112 BPM
-
-[Intro - Chunky Indie Guitar Riff, Steady Midtempo Drums]
+[Intro - Chunky Indie Guitar Riff, Steady Midtempo Drums, 112 BPM]
 
 [Verse 1 - Calm Low Male Vocals]
-어깨를 스치는 외투들
-다 다른 말로 떠드는데
-웃음소리는 겹쳐지고
-골목 끝까지 가득 차 있네
+골목마다 사람 꽉 찼어.
+다 다른 말로 떠들어.
+옆에서 누가 큰 소리로 웃어.
+나도 따라 웃는 척했어.
+입만 벌리고.
 
-[Chorus - Guitars Swell into Dreampop Wall]
+[Chorus - Guitars Swell into Dreampop Wall, Deep Vocals]
 이렇게 시끄러운데
-하나도 안 울려
-귀를 막지 않아도
-아무 소리도 안 들려
+하나도 안 울려.
+이어폰 볼륨 제일 크게 올려도
+아무것도 안 와.
+어쩌지.
+어쩌지.
 
 [Verse 2]
-가게 문이 열릴 때마다
-쏟아지는 노래 소리
-다들 흥얼거리는데
-나만 입을 다문 채로
+가게 문 열릴 때마다
+쏟아지는 베이스 소리.
+어깨 부딪치고 지나가도
+아무도 안 돌아봐.
+다행이지 뭐.
 
-[Chorus - Bigger Fuzz Guitars, Doubled Vocals]
+[Chorus - Bigger Fuzz Guitars, Doubled Male Vocals]
 이렇게 시끄러운데
-하나도 안 울려
-귀를 막지 않아도
-아무 소리도 안 들려
+하나도 안 울려.
+이어폰 볼륨 제일 크게 올려도
+아무것도 안 와.
+어쩌지.
+어쩌지.
 
 [Outro - Heavy Guitar Reverb Decay, Sudden Cut]
 ```
@@ -287,13 +314,16 @@ Style: indie rock, dreampop, building shoegaze guitars, dynamic emotional contra
 - `1:50~2:05`: [Bridge Transition] 심장 박동 펄스가 빨라지다가 08번으로 직결 폭발.
 
 ### Suno Prompt
+- **Style of Music**: `dark ambient, modular synth drone, water foley, deep sub bass swell, tense cinematic buildup, atmospheric transition, no beats, instrumental, seamless, dark night canal`
+- **Exclude Styles**: `male vocals, female vocals, singing, drums, rhythm, acoustic guitar, happy chords, pop melody, fast tempo`
+- **Lyrics & Metatags**:
 ```text
-Style: dark ambient, modular synth drone, water foley, deep sub bass swell, tense cinematic buildup, atmospheric transition, no beats, instrumental, seamless, dark night canal
+[Instrumental]
 
 [Intro - Gentle Canal Water Splashing, Cold Night Foley]
-[Movement - Low Analog Synth Drone Swell, Filtering Up]
-[Climax Build - Resonant Harmonic Sine Waves, Ominous Pulse]
-[Transition - Rising Noise Sweep, Seamless Cut to Next Track]
+[Movement - Low Analog Synth Drone Swell, Slow Filter Opening]
+[Climax Build - Resonant Harmonic Sine Waves, Ominous Sub Pulse]
+[Transition - Rising White Noise Sweep, Sudden Cut to Explosive Next Track]
 ```
 
 ### Claude용 REAPER 트랙 구성
@@ -316,10 +346,13 @@ Style: dark ambient, modular synth drone, water foley, deep sub bass swell, tens
 - `3:30~4:00`: [Exhaustion] 폭풍 소음이 썰물처럼 빠져나가며 피드백만 남고 09번으로 디졸브.
 
 ### Suno Prompt
+- **Style of Music**: `epic shoegaze, post-rock crescendo, monumental wall of sound, roaring fuzz guitars, screaming analog synths, heavy emotional drums, triumphant yet tragic, no vocals, instrumental masterpiece, 105 BPM`
+- **Exclude Styles**: `male vocals, female vocals, singing, spoken word, clean acoustic guitar, gentle piano, electronic dance beat, quiet ambient`
+- **Lyrics & Metatags**:
 ```text
-Style: epic shoegaze, post-rock crescendo, monumental wall of sound, roaring fuzz guitars, screaming analog synths, heavy emotional drums, triumphant yet tragic, no vocals, instrumental masterpiece, 105 BPM
+[Instrumental]
 
-[Massive Explosion - Huge Fuzz Guitar Wall, Crashing Drums]
+[Massive Explosion - Huge Fuzz Guitar Wall, Crashing Drums, 105 BPM]
 [Theme 1 - Monumental Synths Playing A1 Motif in Full Glory]
 [Theme 2 - Heavy Slowed-Down Transformation of A3 Hook Riff]
 [Peak - Screaming Feedback, Cascading Cymbals, Cosmic Overdrive]
@@ -342,34 +375,36 @@ Style: epic shoegaze, post-rock crescendo, monumental wall of sound, roaring fuz
 ### 타임라인
 - `0:00~0:20`: [Aftermath] 08번 소음이 걷히고, 맑은 어쿠스틱 기타 스트럼과 업라이트 피아노.
 - `0:20~1:05`: [Verse 1] 새벽 5시의 푸른 공기. 툭툭 던지는 보컬.
-- `1:05~1:50`: [Verse 2] 4% 남은 배터리, 짙은 안개, 문 여는 카페.
+- `1:05~1:50`: [Verse 2] 3% 남은 배터리, 짙은 안개, 첫 트램.
 - `1:50~2:30`: [Chorus / Outro] 자조적인 미소와 함께 마무리.
 - `2:30~2:45`: [Action] **이어폰을 귀에서 툭 빼는 소리.**
 - `2:45~3:00`: [Real City Ambience] 음악이 멈추고 도시의 새벽 현장음(첫 트램 소리)만 5초간 홀로 울리다 정적으로 앨범 끝.
 
 ### Suno Prompt & 가사
+- **Style of Music**: `intimate acoustic dreampop, chamber pop, gentle acoustic guitar strum, upright felt piano, witty melancholy male vocals, dawn atmosphere, realistic field recording, 82 BPM`
+- **Exclude Styles**: `female vocals, belting, dramatic operatic singing, heavy drums, electric guitar distortion, edm, autotune, loud brass`
+- **Lyrics & Metatags**:
 ```text
-Style: intimate acoustic dreampop, chamber pop, gentle acoustic guitar, upright piano, witty melancholy male vocals, dawn atmosphere, realistic field recording, 82 BPM
-
-[Intro - Gentle Acoustic Guitar Strum, Warm Upright Piano]
+[Intro - Gentle Acoustic Guitar Strum, Warm Upright Piano, 82 BPM]
 
 [Verse 1 - Witty Calm Male Vocals]
-하늘이 푸르스름하게 밝아오고
-가로등은 하나씩 꺼지네
-배터리는 겨우 사 퍼센트
-화면엔 알림 하나 없네
+배터리 삼 퍼센트.
+가로등 탁 꺼졌다.
+입김 나오네.
+노란 트램 저기서 온다.
+철길 긁으면서.
 
-[Verse 2]
-안개 낀 길모퉁이를 도니
-첫 트램이 덜컹거리며 오고
-갈 곳은 여전히 없지만
-따뜻한 커피나 한 잔 사야지
+[Verse 2 - Soft Acoustic Bass, Intimate Delivery]
+어디 갈 건데.
+몰라. 일단 타자.
+주머니 뒤지니까 동전 세 개.
+충분해.
 
 [Chorus / Outro - Soft Strings, Peaceful Acceptance]
-데이터 로밍은 켜져 있고
-여전히 낯선 도시지만
-걸을 만큼 걸었으니
-이제 슬슬 들어가 볼까
+데이터 로밍 켜둔 채로
+밤새 걸었네.
+아침 공기 존나 차갑다.
+근데 기분 나쁘진 않아.
 
 [Action - Earphone Unplug Click, Music Stops]
 [Field Recording - Morning Tram Rail Sound in Mist, Silence]
