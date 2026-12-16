@@ -10,10 +10,19 @@
 
 - 레퍼런스는 느낌만 가져온다. 레퍼런스 곡명·가사·제목 구조는 쓰지 않는다
 - 가사는 `_작업실/정보/가사/`의 확정본을 그대로 쓴다. 이 문서의 신곡 가사 2개(「기내 모드」, 「남의 고양이」)는 제안이다
-- 트랙 구성: B안 (연주곡 mOTORIK·Interlude·High Flight) + 새 곡 「코인 세탁」「기름 종이」 (2026-12-10 사용자 선택). 곡 순서는 Devin 제안
-- 뺀 곡: 「기계가 아닙니다」 (다음 발매), 「대교」
+- 트랙 구성: 8곡 (연주곡 mOTORIK·Interlude·High Flight)
+- 뺀 곡: 「기계가 아닙니다」 (다음 발매), 「대교」, 「코인 세탁」·「기름 종이」 (가사 제안, 사용자 반려)
 - Exclude 칸은 비운다. 피하고 싶은 소리는 Style 안에서 원하는 소리를 구체적으로 써서 막는다
 - 보컬: 낮은 남자 목소리
+
+## Suno 설정 (확인 안 됨)
+6.1 Pro와 Wild의 차이, 기이함·스타일 영향 슬라이더 효과는 공식 문서로 확인하지 못했다. 앞선 답의 "Pro 추천, 기이함 18%, 스타일 영향 80%"는 근거 없는 추정이었다.
+한 번 비교해서 정한다:
+1. 01 「기내 모드」 프롬프트로 Pro 2개, Wild 2개를 뽑는다. 슬라이더는 기본값
+2. 리듬 기타가 단단하고 신스 리드가 또렷하며 보컬이 반쯤 묻히는 쪽을 고른다
+3. 고른 모델에서 기이함만 낮게/높게 한 번씩 더 뽑아 비교한다
+
+---
 
 ## 01. 기내 모드 (제안 제목)
 1:50 / 168 BPM / A Major. 짧고 빠른 청춘펑크 오프닝. 착륙해서 휴대폰을 아직 안 켠 상태.
@@ -101,56 +110,7 @@ slow spacious slowcore ballad, warm clean semi-hollow electric guitar arpeggios 
 
 ---
 
-## 03. 코인 세탁 (새 곡, 가사 제안)
-112 BPM / G Major. 밤 열한 시 빨래방. 리듬 기타 + 신스 리드, 느긋하고 단순하게.
-
-### Style
-```text
-laid-back korean indie rock, simple strummed rhythm guitar in plain eighths, second guitar with a short repeating figure, warm analog synth lead answering the vocal, round bass on roots, relaxed drums with a soft snare and almost no fills, low male vocal sung plainly like talking to himself, late-night small room feel, nothing rushed, 112 BPM
-```
-
-### Lyrics
-```text
-[Intro - synth lead over strummed guitar]
-
-[Verse 1]
-열한 시 빨래방엔
-나 말고 건조기 두 대
-동전이 하나 모자라서
-이십 분만 돌렸어
-
-[Verse 2]
-유리문에 김이 서리고
-섬유유연제 냄새가
-남의 집 같아서
-한참 앉아 있었어
-
-[Chorus]
-덜 마른 채로
-덜 마른 채로
-접어서 넣었어
-등이 조금 차가워
-
-[Synth break]
-
-[Verse 3]
-꺼내 보니 양말 한 짝
-내 건 아닌데
-돌려줄 데도 없어서
-그 뒤로 두 번 신었어
-
-[Chorus]
-덜 마른 채로
-덜 마른 채로
-접어서 넣었어
-등이 조금 차가워
-
-[Outro - strummed guitar, dryer hum fades]
-```
-
----
-
-## 04. 초록 불
+## 03. 초록 불
 108 BPM / E Major. 느긋한 미드템포 인디록. 리듬은 단순한 기타 스트럼, 리드 리프는 신스. 남자 보코더 훅을 살릴지는 열린 질문.
 
 ### Style
@@ -206,7 +166,7 @@ say it wrong, say it wrong
 
 ---
 
-## 05. mOTORIK
+## 04. mOTORIK
 3:52 / 132 BPM / G minor. 연주곡. 선글라스 낀 베를리너: 차분하게 하나씩 쌓는다. 클럽 소리 아님.
 
 ### Style
@@ -228,7 +188,7 @@ instrumental krautrock band piece, steady motorik 8-beat drums with closed hi-ha
 
 ---
 
-## 06. Interlude (피아노)
+## 05. Interlude (피아노)
 40초 안팎 / 자유 박. A·B면 사이. 직접 친 피아노를 손보는 곡이라 Suno는 분위기 참고용만.
 
 ### Style
@@ -245,7 +205,7 @@ solo felt upright piano, slow rubato, quiet room, audible pedal and hammer noise
 
 ---
 
-## 07. 웃돈
+## 06. 웃돈
 6/8 / 70 BPM / D Major. 조용한 벌스에서 마지막 후렴의 기타 벽까지.
 
 ### Style
@@ -297,54 +257,7 @@ solo felt upright piano, slow rubato, quiet room, audible pedal and hammer noise
 
 ---
 
-## 08. 기름 종이 (새 곡, 가사 제안)
-120 BPM / D Major. 길모퉁이 감자튀김 가게. 가볍게 튀는 리듬 기타, 신스 리드 한 줄.
-
-### Style
-```text
-light bouncy korean indie pop rock, simple upbeat strummed rhythm guitar, clean second guitar with short stabs, playful analog synth lead hook, walking bass, loose easy drums, low male vocal sung casually with a little smile, warm and a bit clumsy, easy to play, 120 BPM
-```
-
-### Lyrics
-```text
-[Intro - synth hook over guitars]
-
-[Verse 1]
-모퉁이 감자튀김 집
-줄이 줄어들 때까지
-길 건너에 서 있다가
-제일 늦게 들어가
-
-[Verse 2]
-종이 봉투가
-손 닿는 데부터 투명해져
-마요네즈는 많이
-소금은 알아서
-
-[Chorus]
-기름 묻은 손가락으로
-아무것도 못 만지고
-다 먹을 때까지
-그냥 걸었어
-
-[Verse 3]
-누가 물어보면
-기다리는 사람 있다고
-그렇게 말하려 했는데
-아무도 안 물어봤어
-
-[Chorus]
-기름 묻은 손가락으로
-아무것도 못 만지고
-다 먹을 때까지
-그냥 걸었어
-
-[Outro - synth hook, stop]
-```
-
----
-
-## 09. 남의 고양이 (제안 제목)
+## 07. 남의 고양이 (제안 제목)
 2:30 / 132 BPM / C Major. 가볍게 튀는 한국 인디 기타팝. 빌린 방 창틀에 오는 아랫집 고양이.
 
 ### Style
@@ -393,7 +306,7 @@ light bouncy korean indie pop with a j-pop melody, two clean rhythm guitars stru
 
 ---
 
-## 10. High Flight
+## 08. High Flight
 가사 없는 가벼운 엔딩곡. 영화 끝 크레딧처럼. 옛날 영화·TV 음성 클립을 멀리서 들리게 깔아도 된다 (퍼블릭 도메인이나 허가받은 것만). 실제 클립은 직접 넣고, Suno에는 자리만 만든다.
 
 ### Style
