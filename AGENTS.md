@@ -1,4 +1,4 @@
-# AGENTS.md — 「기계가 아닙니다」 앨범 저장소
+# AGENTS.md — EP 『Secondhand Weather』 저장소 (폴더·저장소 이름은 옛 제목 「기계가 아닙니다」 그대로)
 
 이 파일 하나가 이 저장소에서 일하는 모든 AI의 규칙이다. Claude, Devin, Codex, Gemini, ChatGPT 모두 같다.
 사용자는 김관호(기록 표기 `[관호]`)다. 사용자가 대화에서 직접 말한 것이 이 파일보다 우선한다.
