@@ -56,37 +56,40 @@ upbeat funk, fast dance, party music, shouting vocals, female vocals, heavy rock
 [Subtle Horn Theme - Melancholic Brass Motif]
 
 [Verse 1 - Intimate Low Male Vocals]
-신호등 빨간 불.
-초록 불. 다시 빨간 불.
-사람들 코트 깃 세우고 빠르게 지나쳐.
-누가 나를 툭 치고 가.
-미안하단 말도 없이.
+빨간 불.
+우산 아래 고개 숙인 사람들.
+얼굴마다 파란 빛이 깜빡여.
+비를 맞으면서도
+손가락은 화면을 올려.
+다들 누구랑 이야기하고 있을까.
 
 [Chorus - Lush Chillout Groove, Warm Rhodes Swell]
-광장 한복판.
-나만 멈춰 있어.
-갈 데도 없으면서
-발걸음만 빨라.
-가방끈 꽉 쥐고.
+신호가 바뀌길 기다리는 동안
+아무도 앞을 보지 않아.
+초록 불이 켜지면
+다 같이 걷겠지만
+어디로 가는지
+아무도 안 묻잖아.
 
-[Instrumental Break - Soft Rhodes Solo, Muted Horns]
+[Instrumental Break - Soft Rhodes Solo, Muted Horns, Lazy Bass Walk]
 
 [Verse 2]
-시계탑 열두 시 반.
-트램 선로 삐걱거리는 소리.
-다들 어디 가는지 안 묻잖아.
-나도 안 궁금해.
-주머니에 손 찔러 넣고.
-그냥 지나쳐.
+기지국 전파를 빌려 쓰며
+밤새 걸어도
+화면 안에는
+내가 살던 집이 없어.
+알림 하나 울리지 않는 주머니.
+또 신호가 멈춘다.
 
-[Chorus]
-광장 한복판.
-나만 멈춰 있어.
-갈 데도 없으면서
-발걸음만 빨라.
-가방끈 꽉 쥐고.
+[Chorus - Full Chillout Groove, Intimate Vocals]
+신호가 바뀌길 기다리는 동안
+아무도 앞을 보지 않아.
+초록 불이 켜지면
+다 같이 걷겠지만
+어디로 가는지
+아무도 안 묻잖아.
 
-[Outro - Fading Lazy Bassline, Raindrop Rhodes]
+[Outro - Fading Lazy Bassline, Raindrop Rhodes, Distant Traffic Hum]
 ```
 
 ---
