@@ -1,5 +1,8 @@
 # 『Data Roaming』 Suno 프롬프트 v3
-작성: 2026-12-10 Devin (외부 리뷰어) | 고침: 2026-12-10 (레퍼런스 곡명 복사 제거, 확정 가사 복원)
+작성: 2026-12-10 Devin (외부 리뷰어) | 고침: 2026-12-10 (레퍼런스 곡명 복사 제거, 확정 가사 복원) / 2026-12-10 (사운드 방향: 가벼운 청춘펑크·J-pop 기타록·한국 인디 밴드. 베드룸 팝·전자 줄임)
+
+- 사운드 기준 (느낌만): 검정치마, 설(SURL), 쏜애플, 기쿠하시. Suno는 아티스트 이름을 막으므로 Style에는 이름을 쓰지 않는다
+- 공통 편성: 기타 2대 + 베이스 + 드럼. 건반은 필요할 때 한 대. 신스·보코더·패드는 기본으로 안 쓴다
 
 - 레퍼런스는 느낌만 가져온다. 레퍼런스 곡명·가사·제목 구조는 쓰지 않는다
 - 가사는 `_작업실/정보/가사/`의 확정본을 그대로 쓴다. 이 문서의 신곡 가사 2개(「기내 모드」, 「남의 고양이」)는 제안이다
@@ -16,16 +19,16 @@
 ---
 
 ## 01. 기내 모드 (제안 제목)
-1:55 / 108 BPM / A Major. 짧은 로파이 인디록 오프닝. 착륙해서 휴대폰을 아직 안 켠 상태.
+1:50 / 168 BPM / A Major. 짧고 빠른 청춘펑크 오프닝. 착륙해서 휴대폰을 아직 안 켠 상태.
 
 ### Style
 ```text
-short lo-fi korean indie rock opener, jangly chorus-drenched clean electric guitar riff that loops like a ringtone, slightly out-of-tune second guitar, dry boxy drum kit played softly with brushes on the verse and sticks on the hook, round warm bass following the root, half-mumbled low male vocal sitting behind the guitars, no synths, cassette tape warmth and slight wow, small room sound, ends abruptly on the last downbeat, 108 BPM
+short fast youth punk opener, korean indie band meets j-pop guitar rock, bright slightly crunchy electric guitar riff repeated like a chant, second guitar strumming open chords, busy eighth-note bass, tight energetic live drums with snare on every backbeat and open hi-hats on the hook, deadpan low male vocal that stays calm while the band rushes, garage room sound, no synths, no keyboards, ends abruptly on the last downbeat, 168 BPM
 ```
 
 ### Lyrics
 ```text
-[Intro - jangly guitar riff alone, 4 bars]
+[Intro - guitar riff alone, then full band]
 
 [Verse 1]
 바퀴가 땅에 닿고
@@ -39,7 +42,7 @@ short lo-fi korean indie rock opener, jangly chorus-drenched clean electric guit
 문 열리는 소리
 남의 나라 냄새
 
-[Guitar break - riff with drums]
+[Guitar break - riff, drums double-time]
 
 [Verse 2]
 내 거랑 똑같은 가방이
@@ -102,11 +105,11 @@ bedroom shoegaze slowcore ballad, warm clean semi-hollow electric guitar arpeggi
 ---
 
 ## 03. 초록 불
-108 BPM / E Major. 앨범에서 애니메 코어 쪽으로 가장 멀리 가는 곡 (대비 1번).
+108 BPM / E Major. 앨범에서 J-pop 쪽으로 가장 멀리 가는 곡 (대비 1번). 전자 소리는 빼고 기타로. 남자 보코더 훅을 살릴지는 열린 질문.
 
 ### Style
 ```text
-anime-core j-rock pop, bright bouncy 2000s anime opening energy, tight palm-muted electric guitars with a catchy single-note lead riff, sparkling synth bells and a short vocoder phrase, busy melodic bass, fast clean drums with crash accents, low male lead vocal, short japanese hook sung with a held last vowel, english post-chorus chant, glossy but not loud, 108 BPM
+bright j-pop guitar rock like a 2000s anime opening played by a small band, tight palm-muted electric guitars with a catchy single-note lead riff, clean arpeggio guitar answering it, busy melodic bass, punchy live drums with crash accents and driving eighth-note hi-hats, low male lead vocal, short japanese hook sung with a held last vowel, english post-chorus chant, no synths, no vocoder, 108 BPM
 ```
 
 ### Lyrics (확정본 그대로)
@@ -162,17 +165,17 @@ say it wrong, say it wrong
 
 ### Style
 ```text
-instrumental krautrock, steady motorik 8-beat drums with closed hi-hats and a dry snare, pulsing 16th-note bass on one note, simple cold analog synth sequence, clean rhythm guitar chords added one layer at a time, later a quiet string pad and short brass swells, cool and composed, never aggressive, no drops, no distortion, mid-volume all the way, 132 BPM
+instrumental krautrock band piece, steady motorik 8-beat drums with closed hi-hats and a dry snare, pulsing 16th-note bass on one note, muted guitar pulse doubling the bass, clean rhythm guitar chords added one layer at a time, a single quiet organ line later, cool and composed, never aggressive, no drops, no club sound, mid-volume all the way, 132 BPM
 ```
 
 ### Lyrics
 ```text
 [Instrumental]
-[Intro - bass pulse and synth sequence]
+[Intro - bass pulse and muted guitar]
 [Drums enter]
 [Clean guitar layer]
-[Strings layer]
-[Brass swells, peak stays controlled]
+[Organ layer]
+[Peak stays controlled]
 [Layers drop out one by one]
 [End on bass pulse]
 ```
@@ -201,7 +204,7 @@ solo felt upright piano, slow rubato, quiet room, audible pedal and hammer noise
 
 ### Style
 ```text
-6/8 slow dream pop that builds into shoegaze, warm organ and clean electric guitar intro, soft drums in 6/8, low unbothered male vocal, quiet third verse, rough noisy bridge, final chorus is the loudest wall of reverb guitars, long guitar solo outro, 70 BPM
+6/8 korean indie rock ballad that builds, warm organ and clean electric guitar intro, soft drums in 6/8, low unbothered male vocal, quiet third verse, rough distorted bridge, final chorus is the loudest with big open guitars, long melodic guitar solo outro, 70 BPM
 ```
 
 ### Lyrics (확정본 그대로)
@@ -249,16 +252,16 @@ solo felt upright piano, slow rubato, quiet room, audible pedal and hammer noise
 ---
 
 ## 07. 남의 고양이 (제안 제목)
-2:15 / 92 BPM / C Major. 나른한 베드룸 팝. 빌린 방 창틀에 오는 아랫집 고양이.
+2:30 / 132 BPM / C Major. 가볍게 튀는 한국 인디 기타팝. 빌린 방 창틀에 오는 아랫집 고양이.
 
 ### Style
 ```text
-lazy lo-fi bedroom pop, sweet slightly detuned clean electric guitar melody, soft vintage electric piano chords, slow loose drums with a sleepy swing, warm upright-like bass, low gentle male vocal close to the mic, sung almost to himself, small apartment room sound, short and unhurried, 92 BPM
+light bouncy korean indie guitar pop with a j-pop melody, sweet clean electric guitar lead line, second guitar strumming bright chords, walking melodic bass, loose live drums with a skipping hi-hat, low gentle male vocal sung casually, a little sloppy and warm, garage band sound, no synths, short and unhurried, 132 BPM
 ```
 
 ### Lyrics
 ```text
-[Intro - guitar melody and electric piano]
+[Intro - guitar lead line and strummed chords]
 
 [Verse 1]
 빌린 방 창틀에
@@ -298,11 +301,11 @@ lazy lo-fi bedroom pop, sweet slightly detuned clean electric guitar melody, sof
 ---
 
 ## 08. 대교
-3:30 / 105 BPM. 연주곡. 따뜻하게 올라가는 기타 벽. 앨범의 가장 큰 소리.
+3:30 / 105 BPM. 연주곡. 밴드가 점점 커지는 기타록. 앨범의 가장 큰 소리.
 
 ### Style
 ```text
-instrumental dream pop building into warm shoegaze, clean guitar arpeggio intro, steady mid-tempo drums, layers of fuzzy reverb guitars stacking wide, melody stays clear above the wall, big but warm, no harsh noise, no screaming, slow decay into quiet guitar feedback, 105 BPM
+instrumental korean indie rock that builds from quiet to huge, clean guitar arpeggio intro, steady mid-tempo drums growing into crashing cymbals, two distorted guitars trading a clear melody, bass climbing underneath, big and emotional but not harsh, no synths, ends on ringing guitar feedback, 105 BPM
 ```
 
 ### Lyrics
@@ -321,7 +324,7 @@ instrumental dream pop building into warm shoegaze, clean guitar arpeggio intro,
 
 ### Style
 ```text
-instrumental, gentle late-night french analog pop feel, soft electric piano and clean guitar, brushed drums, warm bass, a little tape wobble, calm and slightly witty, ends with distant muffled old tv sound and a long test-tone beep
+instrumental, simple late-night indie band piece, clean electric guitar melody and acoustic guitar strumming, brushed drums, warm bass, a little tape wobble, calm and slightly witty, ends with distant muffled old tv sound and a long test-tone beep
 ```
 
 ### Lyrics
