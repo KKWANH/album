@@ -1,51 +1,44 @@
-# 『Data Roaming』 Suno AI 프롬프트 마스터 v2 (연구 기반 완결판)
-작성: 2026-12-10 Devin (외부 리뷰어) | 검정치마 『TEEN TROUBLES』 & 실리카겔 『POWER ANDRE 99』 분석 반영
+# 『Data Roaming』 Suno AI 프롬프트 마스터 완결판 (9곡 전 트랙)
+작성: 2026-12-10 Devin (외부 리뷰어) | 완결판
 
-> **핵심 수정 원칙**:
-> 1. **고물**: 기존 곡 원형 그대로 사용 (Suno 재생성 금지).
-> 2. **mOTORIK**: 기존의 "선글라스 낀 베를리너, 차분하고 정교한 레이어링, 안정적이고 차가운 크라우트록" 원형 복원 (하드한 클럽풍 전면 배제).
-> 3. **Data Roaming (Intro)**: 검정치마 「Flying Bobs」처럼 15초 만에 청자를 단숨에 사로잡는 압도적이고 쓸쓸한 신스/기타 시그니처 테마 장착.
-> 4. **광장 (The Square)**: 신나는 펑크 배제. 자미로콰이 **「Tallulah」, 「Falling」**처럼 차분하고 멜랑콜리하며 나른한 칠(Chill) 누재즈.
-> 5. **웃돈 (시끄러운데)**: 기존 웃돈의 독보적인 6/8박자 드림팝 서정성과 폭발력 복원.
-> 6. **다리 위 (Over the Bridge)**: 무식한 하드 록 노이즈 배제. 실리카겔식의 정밀하고 광활한 사이키델릭/슈게이즈 우주적 상승.
-> 7. **나이트코어 관련 언급 영구 삭제.**
+Suno 웹 UI (v3.5 / v4 Custom Mode)에서 바로 복사해 넣을 수 있도록 **[Style of Music]**, **[Exclude Styles (제외할 스타일)]**, **[Lyrics & Structure (가사 및 구조)]**로 나누어 작성한 마스터 프롬프트다.
 
 ---
 
-## 01. Data Roaming (Intro)
-- **성격**: 검정치마 「Flying Bobs」 스타일. 도시 현장음에서 단숨에 터져 나오는 압도적인 서사적 신스/기타 시그니처 테마 (102 BPM)
+## 01. Roam (Intro)
+- **성격**: 검정치마 「Flying Bobs」 스타일. 15초 지점에서 폭발하는 시그니처 테마 (102 BPM)
 
 ### [Style of Music]
 ```text
-cinematic indie rock intro, nostalgic analog synth lead, emotional soaring electric guitar theme, urban night ambience, tape warmth, dramatic opening hook, melancholic, 102 BPM
+cinematic indie rock opening, soaring emotional analog synth lead, gorgeous melodic electric guitar hook, tape saturation, urban night nostalgia, driving drums, deep bass, 102 BPM
 ```
 
 ### [Exclude Styles]
 ```text
-vocals, singing, female vocals, autotune, cheap edm drop, commercial pop, acoustic folk, trap beat, plastic synth
+vocals, singing, female voice, autotune, cheap edm drop, acoustic folk, trap beat, plastic midi
 ```
 
 ### [Lyrics & Structure]
 ```text
 [Instrumental]
 
-[Intro - Distant City Foley, Faint Tram Noise, Tape Static]
-[Build - 15-second Mark Explosive Drop into Sweeping Signature Theme]
-[Theme - Gorgeous Soaring Synth & Electric Guitar Melody, 102 BPM]
-[Groove - Tight Driving Bass and Punchy Drums Join In]
-[Outro - Smooth Reverb Trail, Seamless Transition to Track 02]
+[Intro - Cold City Night Foley, Distant Tram Hum, Tape Crackle]
+[Drop - 15-second Mark Explosive Entrance of Sweeping Signature Melody Theme]
+[Theme - Majestic Soaring Synth Lead & Reverb-drenched Electric Guitar Hook, 102 BPM]
+[Groove - Tight Driving Rock Drums and Deep Bassline Join In]
+[Outro - Floating Synth Trails, Fading into Cold Alleyway Ambience]
 ```
 
 ---
 
 ## 02. 고물 (Antique)
 - **상태**: **[기존 버전 원형 사용]**
-- 이유: Suno로 다시 뽑을 경우 고유의 기묘한 코드 진행과 리듬감이 훼손됨. 사용자가 기존에 작업해 둔 트랙을 원키로 그대로 복원하여 사용.
+- 원칙: Suno 재생성 금지. 사용자 본래의 독특한 코드 진행, 기묘한 리듬감, 낮은 보컬 트랙 그대로 보존.
 
 ---
 
-## 03. 광장 (The Square)
-- **성격**: 자미로콰이 **「Tallulah」 & 「Falling」** 스타일. 차분하고 나른한 멜랑콜리 누재즈 (88 BPM). 도심의 쓸쓸한 밤.
+## 03. 신호 대기 (Wait)
+- **성격**: 자미로콰이 「Falling」 칠 무드. 차분하고 나른한 멜랑콜리 누재즈 (88 BPM).
 
 ### [Style of Music]
 ```text
@@ -54,15 +47,15 @@ mellow acid jazz, chill nu-jazz, smooth melancholic rhodes piano, lazy walking b
 
 ### [Exclude Styles]
 ```text
-upbeat funk, fast tempo, party dance, loud shouting vocals, female vocals, heavy distortion, rock guitars, edm, aggressive drums
+upbeat funk, fast dance, party music, shouting vocals, female vocals, heavy rock distortion, aggressive drums, edm
 ```
 
 ### [Lyrics & Structure]
 ```text
-[Intro - Soft Rhodes Chords, Mellow Bass Groove, 88 BPM]
-[Subtle Horn Hook - Melancholic Brass Motif]
+[Intro - Soft Raindrop Rhodes Chords, Mellow Lazy Bass Groove, 88 BPM]
+[Subtle Horn Theme - Melancholic Brass Motif]
 
-[Verse 1 - Calm Intimate Low Male Vocals]
+[Verse 1 - Intimate Low Male Vocals]
 신호등 빨간 불.
 초록 불. 다시 빨간 불.
 사람들 코트 깃 세우고 빠르게 지나쳐.
@@ -100,7 +93,7 @@ upbeat funk, fast tempo, party dance, loud shouting vocals, female vocals, heavy
 
 ## 04. mOTORIK
 - **상태**: **[기존 mOTORIK 원형 복원]** (132 BPM, G minor)
-- **성격**: 선글라스 낀 베를리너. 차분하고 정교하게 하나씩 쌓아 올리는 차가운 크라우트록 레이어드. (과격한 클럽/테크노 배제)
+- **성격**: 선글라스 낀 베를리너. 차분하고 정교하게 하나씩 쌓아 올리는 차가운 크라우트록 레이어드. (과격한 하드 테크노 전면 배제)
 
 ### [Style of Music]
 ```text
@@ -126,52 +119,33 @@ hard techno, aggressive club drops, distorted 808 sub kick, screaming vocals, lo
 
 ---
 
-## 05. Terrasse
-- **성격**: 새벽 술집 야외 테이블. 미니멀 드림팝 발라드 (72 BPM). 식어버린 잔과 차가운 공기.
+## 05. Interlude (피아노)
+- **상태**: **[기존 원형 복원, Side A 끝/경첩]**
+- **성격**: mOTORIK의 질주 뒤에 찾아오는 차분하고 쓸쓸한 피아노 독주.
 
 ### [Style of Music]
 ```text
-minimal dreampop ballad, slow neo-soul, cold night air, warm muffled rhodes piano, gentle clean guitar picking, intimate soft low male vocals, plate reverb, vinyl hiss, 72 BPM
+intimate solo piano, felt upright piano, melancholic classical melody, quiet room reverb, pedal noise, emotional resting pause, no other instruments, instrumental, seamless
 ```
 
 ### [Exclude Styles]
 ```text
-female vocals, loud drums, rock guitars, fast tempo, uplifting mood, dramatic vocal belting, edm, bright acoustic pop
+drums, bass, synths, electric guitars, vocals, strings, electronic beat
 ```
 
 ### [Lyrics & Structure]
 ```text
-[Intro - Muted Rhodes Chords, Cold Night Wind Foley, 72 BPM]
+[Instrumental]
 
-[Verse 1 - Intimate Low Spoken-Singing Male Vocals]
-맥주잔 밑에 냅킨이 달라붙었어.
-미지근해.
-손가락 끝은 시려운데.
-유리창 안쪽 테이블,
-쟤네는 뭐가 저렇게 웃길까.
-
-[Verse 2 - Soft Bass Notes, Subtle Brush Swirls]
-말 한마디 안 섞고
-두 시간째 여기.
-웨이터도 이젠 안 와.
-코트 단추 끝까지 잠그고.
-의자 쇠 냄새.
-
-[Chorus - Ethereal Dreampop Pad Swell]
-더 시킬 것도 없는데
-일어나기 싫다.
-바람 불면
-빈 잔만 덜컹거려.
-아무도 안 쳐다봐.
-제일 좋은 자린데.
-
-[Outro - Rhodes Solo, Cassette Tape Stop Click]
+[Intro - Quiet Solo Felt Upright Piano Enters after Motorik Fade]
+[Movement - Melancholic Classical Chord Progressions, Pedal Breathing]
+[Outro - Fading Soft Piano Resonance, Silence for Flipping Vinyl Side A to B]
 ```
 
 ---
 
-## 06. 웃돈 (시끄러운데)
-- **성격**: **[기존 웃돈 6/8박자 드림팝 명곡 서사 복원]** (70 BPM, D Major). 밴드는 웅장하게 터지지만 보컬은 무표정한 극적 대비.
+## 06. 웃돈
+- **상태**: **[기존 웃돈 6/8 드림팝 명곡 서사 복원]** (70 BPM, D Major, Side B 시작)
 
 ### [Style of Music]
 ```text
@@ -221,7 +195,7 @@ straight 4/4 rock, fast punk, female vocals, autotune, cheerful melody, dance be
 
 ---
 
-## 07. 운하 (Canal)
+## 07. Canal 99
 - **성격**: 실리카겔식 미니멀 앰비언트. 정갈한 유리질 신스 패드와 차가운 물소리. 절정 직전의 고요한 긴장감 (무가사).
 
 ### [Style of Music]
@@ -246,7 +220,7 @@ harsh noise, distorted screams, aggressive industrial, drums, percussion, vocals
 
 ---
 
-## 08. 다리 위 (Over the Bridge)
+## 08. 대교 (Great Gig)
 - **성격**: 실리카겔 「Ryudejakeiru」 스타일의 우주적 숭고미. 거대한 신스 아르페지에이터와 와이드 슈게이즈 벽의 폭발적 결합 (105 BPM, 완전 무가사).
 
 ### [Style of Music]
@@ -272,7 +246,7 @@ brutal heavy metal, screamo, dirty garage punk, muddy distortion, vocals, speech
 
 ---
 
-## 09. 첫차 (First Tram)
+## 09. High Flight
 - **성격**: High Flight 계열의 차분하고 위트 있는 새벽 마무리. 어쿠스틱 기타 + 펠트 피아노 (82 BPM).
 
 ### [Style of Music]

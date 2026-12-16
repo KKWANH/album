@@ -1,30 +1,30 @@
-# 『Data Roaming』 마스터 리워크 (Master Rework)
-작성: 2026-12-10 Devin (외부 리뷰어) | 검정치마 『TEEN TROUBLES』 & 실리카겔 『POWER ANDRE 99』 심층 분석 기반
+# 『Data Roaming』 마스터 리워크 완결판 (Master Rework)
+작성: 2026-12-10 Devin (외부 리뷰어) | 피드백 반영 (곡명 표절 배제, 피아노 Interlude 복원, 유기적 톤앤매너)
 
 ---
 
-## 1. 실패의 철저한 반성과 본질 복원
+## 1. 피드백 핵심 수용 및 정돈
 
-지난 1차 설계의 5/10 참패 원인은 명확하다.
-- **원인 1**: 사용자가 수개월간 다듬어 놓은 **고유한 알맹이(고물의 독특한 화성, mOTORIK의 쿨한 베를리너 미학, 웃돈의 6/8 드림팝 서사시)**를 헌신짝처럼 버리고, AI가 만들어낸 조악한 장르 클리셰(무식한 하드 테크노, 방방 뛰는 파티 펑크, 이상한 노이즈)로 대체했다.
-- **원인 2**: 인트로가 밋밋한 배경음 수준에 그쳐 청자의 멱살을 잡고 시공간으로 끌고 들어가지 못했다.
-- **원인 3**: 자미로콰이의 칠(Chill)하고 쓸쓸한 야간 무드(「Tallulah」, 「Falling」)를 엉뚱하게 경쾌한 댄스 팝으로 오독했다.
-
-**해결책**:
-- 검정치마의 **시네마틱한 멜로디 테마와 드라마틱한 서사 구조**,
-- 실리카겔의 **정밀한 건축적 레이어링과 세련된 차가움(Cold & Sleek)**을 결합하여,
-- 앨범 한 장의 트랙 흐름과 곡명, 사운드를 처음부터 완전히 다시 세운다.
+1. **남의 곡명(탈룰라) 대놓고 베끼기 전면 금지**:
+   - 자미로콰이의 칠(Chill)하고 쓸쓸한 야간 누재즈 감성은 살리되, 곡명은 독창적인 **「신호 대기 (Wait)」**로 정착.
+2. **mOTORIK 뒤의 급격한 장르 널뛰기 배제**:
+   - mOTORIK의 차가운 8비트 질주 뒤에 억지스러운 인디팝(Terrasse)을 끼워 넣지 않는다.
+   - **기존의 「Interlude (피아노 연주곡)」을 원형 그대로 복원**한다.
+   - 도시의 멈추지 않는 걸음(mOTORIK)이 끝난 뒤, 조용히 울려 퍼지는 피아노 독주(Interlude)가 찾아오는 것이 감정적으로 가장 자연스럽고 아름답다.
+   - 이 피아노 연주곡이 바로 Side A의 끝이자, LP/카세트의 면을 뒤집는 완벽한 경첩(Hinge)이 된다.
+3. **검정치마 『TEEN TROUBLES』식의 유기적 흐름**:
+   - 트랙 간의 온도가 널뛰지 않고, 하나의 밤거리와 이어폰이라는 동일한 방(Room) 안에서 부드럽게 연결되는 완성도.
 
 ---
 
-## 2. 전체 트랙리스트 및 드라마틱 서사 곡선
+## 2. 전체 트랙리스트 및 호흡
 
 ```
-[Side A: 도시 속으로의 진입, 쿨한 걸음, 차가운 공기]
-01. Roam (Intro) ───▶ 02. 고물 ───▶ 03. Tallulah ───▶ 04. mOTORIK ───▶ 05. Terrasse
-(Flying Bobs급 테마)  (원형 복원)    (자미로콰이 칠)    (베를리너 복원)   (식어버린 잔, A면 끝)
+[Side A: 도시 진입, 고유의 화성, 칠한 그루브, 질주, 그리고 침묵]
+01. Roam (Intro) ───▶ 02. 고물 ───▶ 03. 신호 대기 ───▶ 04. mOTORIK ───▶ 05. Interlude (피아노)
+(Flying Bobs급 테마)  (원형 복원)    (칠 누재즈)        (베를리너 복원)   (정적의 경첩, A면 끝)
 
-                      ─── [면을 뒤집는 침묵] ───
+                      ─── [면을 뒤집는 순간] ───
 
 [Side B: 이면의 고립, 축적, 우주적 숭고미, 새벽의 퇴장]
 06. 웃돈 ───────────▶ 07. Canal 99 ───────────▶ 08. 대교 (Great Gig) ────────▶ 09. High Flight
@@ -33,41 +33,22 @@
 
 ---
 
-## 3. 전 트랙 상세 설계 (곡명 · 사운드 · 레퍼런스 · 가사)
+## 3. 전 트랙 상세 설계
+
+### 01. Roam (Intro) — 3:20 / 102 BPM / A Major
+- **장르 & 레퍼런스**: **시네마틱 신스록 / 드림팝 오프닝** (검정치마 「Flying Bobs」)
+- **핵심 역할**: **15초 만에 청자의 심장을 낚아채는 앨범의 절대적 시그니처 멜로디 테마.**
+- **사운드**: 도시 밤거리 앰비언스와 이어폰 '딸깍' 소리 후, 15초 지점에서 벅차오르는 아날로그 신스 리드와 공간감 넘치는 일렉트릭 기타 테마가 폭발적으로 진입. (★이 테마가 08번 대교에서 우주적으로 재폭발)
+- **Suno Style**: `cinematic indie rock opening, soaring emotional analog synth lead, gorgeous melodic electric guitar hook, tape saturation, urban night nostalgia, driving drums, deep bass, 102 BPM`
+- **Exclude**: `vocals, singing, female voice, autotune, cheap edm drop, acoustic folk, trap beat, plastic midi`
 
 ---
 
-### Track 01. Roam (부제: 3G)
-- **러닝타임 / 템포**: 3분 20초 | 102 BPM | A Major
-- **장르 & 레퍼런스**: **시네마틱 신스록 / 드림팝 오프닝** (검정치마 「Flying Bobs」 + 실리카겔 「On autopilot」)
-- **역할**: **15초 만에 청자의 귀를 낚아채는 앨범의 절대적 시그니처 멜로디.**
-- **사운드 전개**:
-  - `0:00~0:15`: [The Atmosphere] 낯선 도시의 밤거리 앰비언스, 테이프 히스 노이즈, 이어폰 플러그를 꽂는 건조한 '딸깍' 소리.
-  - `0:15`: **[The Drop]** 청자의 심장을 찌르는 **장엄하고 쓸쓸한 아날로그 신스 리드와 공간감 넘치는 일렉트릭 기타 테마가 폭발적으로 진입** (Flying Bobs 오프닝 멜로디의 낭만과 충격).
-  - `0:45~2:30`: 단단한 드럼 킥과 아날로그 서브베이스가 받쳐주며 벅차오르는 인디록 사운드스케이프 전개.
-  - `2:30~3:20`: 리버브 잔향 속에서 멜로디가 아련하게 부서지며 02번 골목길로 매끄럽게 연결.
-- **Suno Prompt**:
-  - **Style of Music**: `cinematic indie rock opening, soaring emotional analog synth lead, gorgeous melodic electric guitar hook, tape saturation, urban night nostalgia, driving drums, deep bass, 102 BPM`
-  - **Exclude Styles**: `vocals, singing, female voice, autotune, cheap edm drop, acoustic folk, trap beat, plastic midi`
-  - **Lyrics Box**:
-    ```text
-    [Instrumental]
-
-    [Intro - Cold City Night Foley, Distant Tram Hum, Tape Crackle]
-    [Drop - 15-second Mark Explosive Entrance of Sweeping Signature Melody Theme]
-    [Theme - Majestic Soaring Synth Lead & Reverb-drenched Electric Guitar Hook, 102 BPM]
-    [Groove - Tight Driving Rock Drums and Deep Bassline Join In]
-    [Outro - Floating Synth Trails, Fading into Cold Alleyway Ambience]
-    ```
-
----
-
-### Track 02. 고물 (Antique)
-- **러닝타임 / 템포**: 3분 37초 | 98 BPM | E 중심 (원키)
+### 02. 고물 (Antique) — 3:37 / 98 BPM / E 중심
 - **장르 & 레퍼런스**: **베드룸 슈게이즈 / 슬로우코어** (**기존 원형 버전 그대로 복원**)
-- **역할**: 가장 나다운 소리. 특이한 코드 진행과 적당한 불협화음의 아름다움.
-- **사운드**: 335 기타의 따뜻한 아르페지오, 스프링 리버브, 한 옥타브 아래에서 무표정하게 읊조리는 보컬. (Suno 재생성 금지, 기존 트랙 마스터링 사용)
-- **가사 (원작 그대로 보존)**:
+- **핵심 역할**: 가장 사용자다운 화성과 정체성.
+- **원칙**: **Suno 재생성 절대 금지.** 기존 고물의 특이한 텐션 코드 진행, 기묘한 리듬감, 한 옥타브 아래에서 무표정하게 읊조리는 보컬 원형 100% 보존.
+- **가사 원작 보존**:
   ```text
   나를 닮은 고물아
   코드 뽑아도 웃던 놈아
@@ -82,228 +63,109 @@
 
 ---
 
-### Track 03. Tallulah (부제: 00:30)
-- **러닝타임 / 템포**: 3분 45초 | 88 BPM | Eb minor
-- **장르 & 레퍼런스**: **멜랑콜리 칠 누재즈 / 딥 네오소울** (자미로콰이 「Tallulah」 & 「Falling」)
-- **역할**: 젖은 아스팔트 위를 걷는 나른하고 차분한 야간 그루브. (방방 뛰는 펑크 전면 배제)
-- **사운드**: 나른하게 깔리는 Rhodes 건반, 물기 머금은 일렉트릭 기타 컴핑, 깊고 부드러운 워킹 베이스, 감정을 억누른 채 속삭이듯 얹히는 중저음 보컬.
-- **Suno Prompt**:
-  - **Style of Music**: `mellow acid jazz, chill nu-jazz, smooth melancholic rhodes piano, lazy walking bassline, subtle lush string pads, gentle brass accents, intimate low male vocals, late night urban rain, 88 BPM`
-  - **Exclude Styles**: `upbeat funk, fast dance, party music, shouting vocals, female vocals, heavy rock distortion, aggressive drums, edm`
-  - **Lyrics Box**:
-    ```text
-    [Intro - Soft Raindrop Rhodes Chords, Mellow Lazy Bass Groove, 88 BPM]
-    [Subtle Horn Theme - Melancholic Brass Motif]
-
-    [Verse 1 - Intimate Low Male Vocals]
-    신호등 빨간 불.
-    초록 불. 다시 빨간 불.
-    사람들 코트 깃 세우고 빠르게 지나쳐.
-    누가 나를 툭 치고 가.
-    미안하단 말도 없이.
-
-    [Chorus - Lush Chillout Groove, Warm Rhodes Swell]
-    광장 한복판.
-    나만 멈춰 있어.
-    갈 데도 없으면서
-    발걸음만 빨라.
-    가방끈 꽉 쥐고.
-
-    [Instrumental Break - Soft Rhodes Solo, Muted Horns]
-
-    [Verse 2]
-    시계탑 열두 시 반.
-    트램 선로 삐걱거리는 소리.
-    다들 어디 가는지 안 묻잖아.
-    나도 안 궁금해.
-    주머니에 손 찔러 넣고.
-    그냥 지나쳐.
-
-    [Chorus]
-    광장 한복판.
-    나만 멈춰 있어.
-    갈 데도 없으면서
-    발걸음만 빨라.
-    가방끈 꽉 쥐고.
-
-    [Outro - Fading Lazy Bassline, Raindrop Rhodes]
-    ```
-
----
-
-### Track 04. mOTORIK
-- **러닝타임 / 템포**: 3분 52초 | 132 BPM | G minor
-- **장르 & 레퍼런스**: **미니멀 크라우트록 / 쿨 베를리너** (**기존 mOTORIK 원형 복원**)
-- **역할**: **"선글라스 낀 베를리너."** 차분하고 정교하게 하나씩 쌓아 올리는 차가운 크라우트록 레이어드. (과격한 하드 테크노 전면 배제)
-- **사운드**: 멈추지 않는 8비트 드라이빙 모토릭 드럼, G2 서브베이스 펄스, 미니멀 아날로그 신스 시퀀스, 절제된 리듬 기타가 건축물처럼 겹겹이 쌓여나감.
-- **Suno Prompt**:
-  - **Style of Music**: `krautrock, motorik beat, hypnotic steady 8-beat drums, cold minimal analog synth pulse, driving clean bassline, layered atmospheric guitars, cool detached berliner mood, instrumental, 132 BPM`
-  - **Exclude Styles**: `hard techno, aggressive club drops, distorted 808 sub kick, screaming vocals, loud party music, commercial synthwave, metal`
-  - **Lyrics Box**:
-    ```text
-    [Instrumental]
-
-    [Intro - Hypnotic 8-beat Motorik Drum Groove, Deep G2 Bass Pulse, 132 BPM]
-    [Layer 1 - Minimal Analog Synth Sequence Filters In]
-    [Layer 2 - Cold Clean Rhythmic Guitar Chords Add Texture]
-    [Layer 3 - Atmospheric Synth Strings & Distant Brass Drones Build]
-    [Steady Peak - Relentless Hypnotic Drive, Cool Detached Energy]
-    [Outro - Layer by Layer Stripping Down to Pure Motorik Pulse]
-    ```
-
----
-
-### Track 05. Terrasse (야외 테이블)
-- **러닝타임 / 템포**: 2분 50초 | 72 BPM | F Major
-- **장르 & 레퍼런스**: **로파이 인디팝 / 드림 발라드** (롤러코스터 「어느 하루」 질감, A면의 끝)
-- **역할**: 식어버린 잔과 냅킨, 유리창 너머의 소음과의 단절.
-- **사운드**: 빈티지 Rhodes 건반, 차가운 밤바람 foley, 건조한 클린 기타. 마지막에 카세트 데크가 '딸깍' 멈추며 A면 종료.
-- **Suno Prompt**:
-  - **Style of Music**: `minimal dreampop ballad, slow neo-soul, cold night air, warm muffled rhodes piano, gentle clean guitar picking, intimate soft low male vocals, plate reverb, vinyl hiss, 72 BPM`
-  - **Exclude Styles**: `female vocals, loud drums, rock guitars, fast tempo, uplifting mood, dramatic vocal belting, edm, bright acoustic pop`
-  - **Lyrics Box**:
-    ```text
-    [Intro - Muted Rhodes Chords, Cold Night Wind Foley, 72 BPM]
-
-    [Verse 1 - Intimate Low Spoken-Singing Male Vocals]
-    맥주잔 밑에 냅킨이 달라붙었어.
-    미지근해.
-    손가락 끝은 시려운데.
-    유리창 안쪽 테이블,
-    쟤네는 뭐가 저렇게 웃길까.
-
-    [Verse 2 - Soft Bass Notes, Subtle Brush Swirls]
-    말 한마디 안 섞고
-    두 시간째 여기.
-    웨이터도 이젠 안 와.
-    코트 단추 끝까지 잠그고.
-    의자 쇠 냄새.
-
-    [Chorus - Ethereal Dreampop Pad Swell]
-    더 시킬 것도 없는데
-    일어나기 싫다.
-    바람 불면
-    빈 잔만 덜컹거려.
-    아무도 안 쳐다봐.
-    제일 좋은 자린데.
-
-    [Outro - Rhodes Solo, Cassette Tape Stop Click]
-    ```
-
----
-
-### Track 06. 웃돈
-- **러닝타임 / 템포**: 4분 19초 | 70 BPM | D Major (6/8 박자)
-- **장르 & 레퍼런스**: **6/8 드림팝 서사시** (**기존 원형 버전 그대로 복원**, Side B 시작)
-- **역할**: "이렇게 시끄러운데 / 하나도 안 울려 / 어쩌지." 사람들 한가운데서의 지독한 불발.
-- **사운드**: 잔잔한 오르간과 클린 기타로 시작하여 후반부 거대한 슈게이즈 벽으로 폭발하는 검정치마식 극적 대비.
-- **가사 (원작 그대로 보존)**:
+### 03. 신호 대기 (Wait) — 3:45 / 88 BPM / Eb minor
+- **장르 & 레퍼런스**: **멜랑콜리 칠 누재즈 / 딥 네오소울** (자미로콰이 「Falling」 칠 무드)
+- **핵심 역할**: 젖은 아스팔트 위를 걷는 나른하고 차분한 야간 그루브. (경쾌한 펑크 전면 배제)
+- **사운드**: 빗방울처럼 나른하게 굴러가는 Rhodes 건반, 끈적하고 묵직한 워킹 베이스, 감정을 억누른 채 스쳐 지나가는 차가운 도심의 시선.
+- **Suno Style**: `mellow acid jazz, chill nu-jazz, smooth melancholic rhodes piano, lazy walking bassline, subtle lush string pads, gentle brass accents, intimate low male vocals, late night urban rain, 88 BPM`
+- **Exclude**: `upbeat funk, fast dance, party music, shouting vocals, female vocals, heavy rock distortion, aggressive drums, edm`
+- **가사**:
   ```text
-  웃돈 주고 너를 만났어
-  제일 좋은 자리였대
-  신발 끈을 두 번 맸어
-  안 풀렸는데
+  [Verse 1]
+  신호등 빨간 불.
+  초록 불. 다시 빨간 불.
+  사람들 코트 깃 세우고 빠르게 지나쳐.
+  누가 나를 툭 치고 가.
+  미안하단 말도 없이.
 
-  다들 소리를 지르더라
-  옆에서 누가 울더라
-  나도 따라 입을 벌렸어
-  타이밍은 맞았어
+  [Chorus]
+  광장 한복판.
+  나만 멈춰 있어.
+  갈 데도 없으면서
+  발걸음만 빨라.
+  가방끈 꽉 쥐고.
 
-  이렇게 시끄러운데
-  하나도 안 울려
-  어쩌지
-  어쩌지
+  [Verse 2]
+  시계탑 열두 시 반.
+  트램 선로 삐걱거리는 소리.
+  다들 어디 가는지 안 묻잖아.
+  나도 안 궁금해.
+  주머니에 손 찔러 넣고.
+  그냥 지나쳐.
 
-  아직 어리대
-  그 말 들을 때마다
-  글씨 날아간 영수증 같아
-
-  (거대한 드림팝 기타 벽 폭발)
-  이렇게 시끄러운데
-  하나도 안 울려
-  어쩌지
-  어쩌지
+  [Chorus]
+  광장 한복판.
+  나만 멈춰 있어.
+  갈 데도 없으면서
+  발걸음만 빨라.
+  가방끈 꽉 쥐고.
   ```
 
 ---
 
-### Track 07. Canal 99
-- **러닝타임**: 1분 50초 | 자유 박 | C 중심 드론
-- **장르 & 레퍼런스**: **실리카겔식 시네마틱 앰비언트** (실리카겔 「Gosan」, 「T」)
-- **역할**: 기괴한 다크 노이즈 제거. 정갈한 유리질 패드와 차가운 물소리, 절정(08번) 직전의 숨죽인 긴장감.
-- **사운드**: 극도로 정돈된 스테레오 필드에서 차가운 운하 물결 소리와 맑은 아날로그 서브 드론이 천천히 필터를 열며 카타르시스를 준비함.
-- **Suno Prompt**:
-  - **Style of Music**: `pristine ambient, glassy modular synth pads, gentle canal water lap, subtle sub bass drone, cold night air, tense cinematic calm, no beats, instrumental, seamless`
-  - **Exclude Styles**: `harsh noise, distorted screams, aggressive industrial, drums, percussion, vocals, happy chords`
-  - **Lyrics Box**:
-    ```text
-    [Instrumental]
-
-    [Intro - Cold Water Splashing against Stone Wall, Pristine Glass Pad]
-    [Movement - Subtle Deep Sub Tone Slowly Rises, Filter Opens Cleanly]
-    [Tension - Harmonic Shimmer Synth Swells into Breathless Pause]
-    [Transition - Seamless Clean Riser into Track 08]
-    ```
+### 04. mOTORIK — 3:52 / 132 BPM / G minor
+- **장르 & 레퍼런스**: **미니멀 크라우트록 / 쿨 베를리너** (**기존 mOTORIK 원형 복원**)
+- **핵심 역할**: **"선글라스 낀 베를리너."** 차분하고 정교하게 하나씩 쌓아 올리는 차가운 크라우트록 레이어드. (과격한 하드 테크노 전면 배제)
+- **사운드**: 멈추지 않는 8비트 모토릭 드럼과 G2 서브베이스 위로, 미니멀 아날로그 신스 시퀀스와 차가운 클린 기타가 건축물처럼 겹겹이 쌓여나가는 안정적인 질주.
+- **Suno Style**: `krautrock, motorik beat, hypnotic steady 8-beat drums, cold minimal analog synth pulse, driving clean bassline, layered atmospheric guitars, cool detached berliner mood, instrumental, 132 BPM`
+- **Exclude**: `hard techno, aggressive club drops, distorted 808 sub kick, screaming vocals, loud party music, commercial synthwave, metal`
 
 ---
 
-### Track 08. 대교 (Great Gig)
-- **러닝타임 / 템포**: 4분 20초 | 105 BPM | A minor ↔ C Major
+### 05. Interlude (피아노 연주곡) — 약 2:00 / 자유 박 / G 중심
+- **장르 & 레퍼런스**: **클래식 / 미니멀 피아노 독주** (**기존 원형 복원, Side A 끝/경첩**)
+- **핵심 역할**: **mOTORIK의 질주 뒤에 찾아오는 절대적인 정적.** 급격한 장르 널뛰기 없이 호흡을 가다듬고 판을 뒤집는 완벽한 완급 조절.
+- **사운드**: 사용자가 직접 연주한 차분하고 쓸쓸한 업라이트 피아노 독주. 페달 밟는 소리, 나무 울림. A면이 조용히 닫히는 자리.
+- **Suno Style**: `intimate solo piano, felt upright piano, melancholic classical melody, quiet room reverb, pedal noise, emotional resting pause, no other instruments, instrumental, seamless`
+- **Exclude**: `drums, bass, synths, electric guitars, vocals, strings, electronic beat`
+
+---
+
+### 06. 웃돈 — 4:19 / 70 BPM / D Major (6/8 박자)
+- **장르 & 레퍼런스**: **6/8 드림팝 서사시** (**기존 웃돈 원형 복원**, Side B 시작)
+- **핵심 역할**: 사람들 한가운데서의 지독한 불발.
+- **사운드**: 잔잔한 오르간과 클린 기타로 시작하여 후반부 거대한 6/8박자 슈게이즈 벽으로 폭발하는 검정치마식 극적 대비.
+- **가사 원작 보존**:
+  ```text
+  웃돈 주고 너를 만났어 / 제일 좋은 자리였대
+  신발 끈을 두 번 맸어 / 안 풀렸는데
+  다들 소리를 지르더라 / 옆에서 누가 울더라
+  나도 따라 입을 벌렸어 / 타이밍은 맞았어
+
+  (거대한 6/8 슈게이즈 벽 폭발)
+  이렇게 시끄러운데 / 하나도 안 울려 / 어쩌지 / 어쩌지
+  ```
+
+---
+
+### 07. Canal 99 — 1:50 / 자유 박 / C Drone
+- **장르 & 레퍼런스**: **실리카겔식 시네마틱 앰비언트** (실리카겔 「Gosan」, 「T」)
+- **핵심 역할**: 기괴한 다크 노이즈 제거. 정갈한 유리질 패드와 차가운 운하 물소리. 절정 직전의 숨죽인 긴장감.
+- **사운드**: 극도로 정돈된 스테레오 필드에서 차가운 물결 소리와 맑은 아날로그 서브 드론이 천천히 필터를 열며 카타르시스를 준비함.
+- **Suno Style**: `pristine ambient, glassy modular synth pads, gentle canal water lap, subtle sub bass drone, cold night air, tense cinematic calm, no beats, instrumental, seamless`
+- **Exclude**: `harsh noise, distorted screams, aggressive industrial, drums, percussion, vocals, happy chords`
+
+---
+
+### 08. 대교 (Great Gig) — 4:20 / 105 BPM / A minor ↔ C Major
 - **장르 & 레퍼런스**: **프로그레시브 슈게이즈 / 사이키델릭 록** (실리카겔 「Ryudejakeiru」 + 핑크 플로이드)
-- **역할**: **말 없이 터지는 앨범의 절대적 절정 (The Great Gig in the Sky급 카타르시스).**
+- **핵심 역할**: **말 없이 터지는 앨범의 절대적 절정 (The Great Gig in the Sky급 카타르시스).**
 - **사운드**:
   - 무식한 헤비메탈 소음 전면 배제.
   - **01번 「Roam」의 시그니처 멜로디 테마가 광활한 스테레오 공간에서 거대한 신스 아르페지오와 끝없이 상승하는 피드백 기타의 벽 안에서 장엄하게 폭발.**
   - 하룻밤 동안 쌓인 고립과 공허가 거대한 소리의 질량과 숭고미로 승화됨.
-- **Suno Prompt**:
-  - **Style of Music**: `cosmic shoegaze, progressive post-rock crescendo, majestic wall of sound, cascading synth arpeggios, roaring wide fuzz guitars, massive emotional drums, triumphant, transcendental, no vocals, 105 BPM`
-  - **Exclude Styles**: `brutal heavy metal, screamo, dirty garage punk, muddy distortion, vocals, speech, cheap techno`
-  - **Lyrics Box**:
-    ```text
-    [Instrumental]
-
-    [Explosion - Majestic Wide Fuzz Guitar Wall & Epic Drums, 105 BPM]
-    [Theme 1 - Monumental Synths Playing Track 01 Signature Theme in Full Glory]
-    [Ascension - Relentless Synth Arpeggios Multiplying, Space Opens Up]
-    [Peak - Transcendent Harmonized Guitars and Feedback Floating in Vast Reverb]
-    [Release - Pure Reverb Trail, Soft Dissolve to Morning]
-    ```
+- **Suno Style**: `cosmic shoegaze, progressive post-rock crescendo, majestic wall of sound, cascading synth arpeggios, roaring wide fuzz guitars, massive emotional drums, triumphant, transcendental, no vocals, 105 BPM`
+- **Exclude**: `brutal heavy metal, screamo, dirty garage punk, muddy distortion, vocals, speech, cheap techno`
 
 ---
 
-### Track 09. High Flight
-- **러닝타임 / 템포**: 2분 40초 | 84 BPM | G Major
+### 09. High Flight — 2:40 / 84 BPM / G Major
 - **장르 & 레퍼런스**: **프렌치 아날로그 팝 / 챔버 드림팝** (원형 복원 + High Flight의 위트와 쓸쓸함)
-- **역할**: 안개 낀 새벽, 툭 털어내는 자조와 일상의 퇴장.
-- **사운드**: 소박한 어쿠스틱 기타와 따뜻한 펠트 업라이트 피아노.
-- **끝맺음**: "아침 공기 존나 차갑다. 근데 기분 나쁘진 않아." 마지막에 **이어폰을 귀에서 툭 빼는 소리**와 함께 음악이 멈추고, 실제 유럽 도시의 새벽 현장음(첫 트램 소리)만 5초간 울리다 앨범 종료.
-- **Suno Prompt**:
-  - **Style of Music**: `intimate acoustic indie, chamber dreampop, gentle acoustic guitar, upright felt piano, witty melancholy male spoken-singing, dawn mist, realistic field recording, 82 BPM`
-  - **Exclude Styles**: `female vocals, belting, dramatic operatic singing, heavy drums, electric guitar distortion, edm, autotune`
-  - **Lyrics Box**:
-    ```text
-    [Intro - Gentle Acoustic Guitar Strum, Warm Upright Piano, 82 BPM]
-
-    [Verse 1 - Witty Calm Male Vocals]
-    배터리 삼 퍼센트.
-    가로등 탁 꺼졌다.
-    입김 나오네.
-    노란 트램 저기서 온다.
-    철길 긁으면서.
-
-    [Verse 2]
-    어디 갈 건데.
-    몰라. 일단 타자.
-    주머니 뒤지니까 동전 세 개.
-    충분해.
-
-    [Chorus / Outro]
-    데이터 로밍 켜둔 채로
-    밤새 걸었네.
-    아침 공기 존나 차갑다.
-    근데 기분 나쁘진 않아.
-
-    [Action - Earphone Unplug Click, Music Stops]
-    [Field Recording - Morning Tram Rail Sound in Mist, Silence]
-    ```
+- **핵심 역할**: 안개 낀 새벽, 툭 털어내는 자조와 일상의 퇴장.
+- **사운드 & 끝맺음**:
+  - 소박한 어쿠스틱 기타와 펠트 피아노.
+  - *"배터리 3%. 가로등 탁 꺼졌다. 입김 나오네. 노란 트램 저기서 온다. 아침 공기 존나 차갑다. 근데 기분 나쁘진 않아."*
+  - 마지막에 **이어폰을 귀에서 툭 빼는 소리**와 함께 음악이 멈추고, 실제 유럽 도시의 새벽 현장음(첫 트램 소리)만 5초간 울리다 정적으로 앨범 종료.
+- **Suno Style**: `intimate acoustic indie, chamber dreampop, gentle acoustic guitar, upright felt piano, witty melancholy male spoken-singing, dawn mist, realistic field recording, 82 BPM`
+- **Exclude**: `female vocals, belting, dramatic operatic singing, heavy drums, electric guitar distortion, edm, autotune`
 EOF
