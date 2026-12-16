@@ -1,5 +1,8 @@
 # 『Data Roaming』 Suno 프롬프트 v3
-작성: 2026-12-10 Devin (외부 리뷰어) | 고침: 2026-12-10 (레퍼런스 곡명 복사 제거, 확정 가사 복원) / 2026-12-10 (청춘펑크·J-pop·한국 인디 밴드) / 2026-12-10 (밴드 + 신스: 리듬은 기타, 리드는 신스. 「기계가 아닙니다」 추가)
+작성: 2026-12-10 Devin (외부 리뷰어) | 고침: 2026-12-10 (레퍼런스 곡명 복사 제거, 확정 가사 복원) / 2026-12-10 (청춘펑크·J-pop·한국 인디 밴드) / 2026-12-10 (밴드 + 신스: 리듬은 기타, 리드는 신스. 「기계가 아닙니다」 추가) / 2026-12-10 (초록 불·고물 느리고 단순하게, 기계 음성 삭제, High Flight 연주곡 엔딩)
+
+- 빠르게 쪼개는 J-pop 리듬(팜뮤트 연타, 잦은 필인, 애니 오프닝식 질주)은 쓰지 않는다. 연주하기 쉬운 단순한 리듬으로
+- 앨범 메시지·트랙 구성은 `방향 토론 5 (가사 연구, 거리와 냄새, 아날로그).md`에서 상의 중
 
 - 사운드 기준 (느낌만): 검정치마, 설(SURL), 쏜애플, 기쿠하시, 이츠(it's). Suno는 아티스트 이름을 막으므로 Style에는 이름을 쓰지 않는다
 - 공통 편성: 리듬 기타 2대 + 베이스 + 드럼이 바닥. 리드 멜로디·훅·솔로 자리는 신스가 맡는다 (사용자가 리듬 기타는 치고 솔로는 안 치므로). 패드는 아껴 쓴다. 드럼 머신·EDM 비트는 쓰지 않는다
@@ -9,7 +12,7 @@
 - 가사는 `_작업실/정보/가사/`의 확정본을 그대로 쓴다. 이 문서의 신곡 가사 2개(「기내 모드」, 「남의 고양이」)는 제안이다
 - 트랙 번호: 「기계가 아닙니다」를 7번에 넣은 10곡 배치는 Devin 제안이다
 - Exclude 칸은 비운다. 피하고 싶은 소리는 Style 안에서 원하는 소리를 구체적으로 써서 막는다
-- 보컬: 낮은 남자 목소리. 여자 목소리는 기계·AI 음성일 때만
+- 보컬: 낮은 남자 목소리
 
 ## Suno 설정 (확인 안 됨)
 6.1 Pro와 Wild의 차이, 기이함·스타일 영향 슬라이더 효과는 공식 문서로 확인하지 못했다. 앞선 답의 "Pro 추천, 기이함 18%, 스타일 영향 80%"는 근거 없는 추정이었다.
@@ -68,7 +71,7 @@ short fast youth punk opener with synths, korean indie band meets j-pop guitar r
 
 ### Style
 ```text
-bedroom shoegaze slowcore ballad, warm clean semi-hollow electric guitar arpeggios with spring reverb, unusual tension chords that resolve late, soft brushed drums, round bass, faint pad underneath, deep low male vocal sung an octave down, almost spoken, intimate and unbothered, light tape hiss, guitars swell on the chorus without getting loud, 98 BPM
+slow spacious slowcore ballad, warm clean semi-hollow electric guitar arpeggios with spring reverb, unusual tension chords that resolve late, sparse soft brushed drums in a relaxed half-time feel, no fills, never speeds up, round bass with long notes, faint pad underneath, deep low male vocal sung an octave down, almost spoken, intimate and unbothered, light tape hiss, guitars swell on the chorus without getting loud, 98 BPM
 ```
 
 ### Lyrics (확정본 그대로)
@@ -107,11 +110,11 @@ bedroom shoegaze slowcore ballad, warm clean semi-hollow electric guitar arpeggi
 ---
 
 ## 03. 초록 불
-108 BPM / E Major. 앨범에서 J-pop 쪽으로 가장 멀리 가는 곡 (대비 1번). 리듬은 기타, 리드 리프는 신스. 남자 보코더 훅을 살릴지는 열린 질문.
+108 BPM / E Major. 느긋한 미드템포 인디록. 리듬은 단순한 기타 스트럼, 리드 리프는 신스. 남자 보코더 훅을 살릴지는 열린 질문.
 
 ### Style
 ```text
-bright j-pop guitar rock like a 2000s anime opening played by a small band with a synth player, tight palm-muted rhythm guitars, catchy analog synth lead riff with sparkling bell layer, clean arpeggio guitar answering it, busy melodic bass, punchy live drums with crash accents and driving eighth-note hi-hats, low male lead vocal, short japanese hook sung with a held last vowel, english post-chorus chant, 108 BPM
+laid-back mid-tempo korean indie rock with a warm melody, simple open-chord rhythm guitar strummed in plain eighths, second guitar holding long chords, one catchy analog synth lead riff played slowly, round simple bass on root notes, relaxed steady drums with very few fills, nothing chopped or rushed, easy to play live, low male lead vocal, short japanese hook sung with a held last vowel, english post-chorus line sung softly, 108 BPM
 ```
 
 ### Lyrics (확정본 그대로)
@@ -254,11 +257,11 @@ solo felt upright piano, slow rubato, quiet room, audible pedal and hammer noise
 ---
 
 ## 07. 기계가 아닙니다
-기존 곡 (채택 데모 v7 cover 39d9e9d6). 밴드 + 신스. 외국에서 로그인하면 사람인지 확인하라는 화면이 뜨는 자리. 벌스 2 뒤 A/B는 아직 미정이라 비워 둔다.
+기존 곡 (채택 데모 v7 cover 39d9e9d6). 앨범에 넣을지 상의 중 (사용자: 톤·가사 느낌이 앨범과 안 맞음, 2026-12-10). 기계 음성 "다시 시도"는 뺐다.
 
 ### Style
 ```text
-korean indie rock with synths, steady driving rhythm guitars in eighth notes, tight bass and live drums, cold analog synth lead playing the main hook, short female synthesized robot voice for a system prompt line, low deadpan male lead vocal, final chorus opens into a wide wall of fuzzy guitars with the synth lead on top, outro calm and quiet
+korean indie rock with synths, steady driving rhythm guitars in eighth notes, tight bass and live drums, cold analog synth lead playing the main hook, low deadpan male lead vocal, final chorus opens into a wide wall of fuzzy guitars with the synth lead on top, outro calm and quiet
 ```
 
 ### Lyrics (확정본, 미정 부분 제외)
@@ -271,9 +274,6 @@ korean indie rock with synths, steady driving rhythm guitars in eighth notes, ti
 손톱이 또 자랐네
 안 시켰는데
 
-[Female robot voice]
-다시 시도
-
 [Chorus]
 나는 기계가 아닙니다
 [instrumental fill]
@@ -281,9 +281,6 @@ korean indie rock with synths, steady driving rhythm guitars in eighth notes, ti
 [Verse 2]
 내 목소리는 3초면 된대
 나는 20년 걸렸는데
-
-[Female robot voice]
-다시 시도
 
 [Chorus]
 나는 기계가 아닙니다
@@ -369,17 +366,18 @@ instrumental korean indie rock that builds from quiet to huge, clean guitar arpe
 ---
 
 ## 10. High Flight
-연주곡 + 끝에 옆방 TV처럼 묻힌 낭독과 화면조정 비프음. 낭독은 본인 또는 낮은 목소리 지인이 녹음한다 (Suno 목소리 안 씀).
+가사 없는 가벼운 엔딩곡. 영화 끝 크레딧처럼. 옛날 영화·TV 음성 클립을 멀리서 들리게 깔아도 된다 (퍼블릭 도메인이나 허가받은 것만). 실제 클립은 직접 넣고, Suno에는 자리만 만든다.
 
 ### Style
 ```text
-instrumental, simple late-night indie band piece, acoustic and clean electric rhythm guitars, warm soft synth melody, brushed drums, warm bass, a little tape wobble, calm and slightly witty, ends with distant muffled old tv sound and a long test-tone beep
+instrumental closing song like old movie end credits, light and a little witty, acoustic and clean electric rhythm guitars, warm soft synth melody, brushed drums, warm bass, a little tape wobble, gaps where faint muffled voices from an old film or tv broadcast can sit, ends with distant old tv sound and a long test-tone beep
 ```
 
 ### Lyrics
 ```text
 [Instrumental]
 [Main theme]
+[Break - space for old film voice clip]
 [Theme repeats softer]
 [Music thins out]
 [Distant old TV sound]
