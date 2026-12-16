@@ -17,7 +17,7 @@ OUTPUT = ROOT / "음원 플레이어.html"
 AUDIO_EXTENSIONS = {".m4a", ".wav", ".mp3", ".aif", ".aiff", ".flac"}
 SONG_FOLDER = re.compile(r"^\d\d ")
 REPRESENTATIVE_HEADER = "대표 음원"
-TRACKLIST = ROOT / "_작업실" / "정보" / "트랙리스트.md"
+TRACKLIST = ROOT / "_작업실" / "정보" / "제안서.md"
 
 
 def is_audio(path: Path) -> bool:
