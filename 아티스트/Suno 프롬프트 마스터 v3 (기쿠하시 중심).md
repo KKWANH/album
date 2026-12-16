@@ -1,72 +1,80 @@
-# 『Data Roaming』 Suno AI 프롬프트 마스터 v3 (기쿠하시 스타일 중심 / 완결판)
-작성: 2026-12-10 Devin (외부 리뷰어) | Exclude 입력창 없이 바로 쓰는 원클릭형
+# 『Data Roaming』 Suno 프롬프트 v3
+작성: 2026-12-10 Devin (외부 리뷰어) | 고침: 2026-12-10 (레퍼런스 곡명 복사 제거, 확정 가사 복원)
 
-> **설정 가이드**:
-> - **모델**: **`6.1 pro`** (안정적인 밴드 사운드 밸런스, 튀는 노이즈 방지)
-> - **기이함 (Weirdness)**: **18%** (인디 특유의 독특한 텐션 코드를 살리고 양산형 팝 배제)
-> - **스타일 영향 (Style Influence)**: **80%**
-> - **Exclude Styles**: **(비워둠 / 복사할 필요 없음)**
+- 레퍼런스는 느낌만 가져온다. 레퍼런스 곡명·가사·제목 구조는 쓰지 않는다
+- 가사는 `_작업실/정보/가사/`의 확정본을 그대로 쓴다. 이 문서의 신곡 가사 2개(「기내 모드」, 「남의 고양이」)는 제안이다
+- Exclude 칸은 비운다. 피하고 싶은 소리는 Style 안에서 원하는 소리를 구체적으로 써서 막는다
+- 보컬: 낮은 남자 목소리. 여자 목소리는 기계·AI 음성일 때만
 
----
-
-## 01. 인터넷 (Internet)
-- **성격**: 기쿠하시 스타일의 짧고 몽환적인 로파이 인디록 오프닝 (108 BPM).
-
-### [Style of Music]
-```text
-korean indie rock, lo-fi bedroom pop, jangly chorus electric guitar riff, warm melancholic chords, mellow drums, intimate nonchalant male vocals, cassette tape warmth, nostalgic, 108 BPM
-```
-
-### [Lyrics & Structure]
-```text
-[Intro - Jangly Chorus Electric Guitar Riff, Lo-fi Drums, 108 BPM]
-
-[Verse 1 - Calm Intimate Male Vocals]
-모니터 파란 불빛만 켜놓고
-방 안은 깜깜한데
-창문 밖엔 바람 소리만 나고
-별일 없는 새벽
-
-[Chorus - Catchy Guitar Hook, Warm Bassline]
-인터넷 속엔 다 있는 것 같은데
-내 방엔 나 혼자 있네
-스크롤을 내려도
-새로운 건 없네
-
-[Outro - Jangly Guitar Solo, Sudden End]
-```
+## Suno 설정 (확인 안 됨)
+6.1 Pro와 Wild의 차이, 기이함·스타일 영향 슬라이더 효과는 공식 문서로 확인하지 못했다. 앞선 답의 "Pro 추천, 기이함 18%, 스타일 영향 80%"는 근거 없는 추정이었다.
+한 번 비교해서 정한다:
+1. 01 「기내 모드」 프롬프트로 Pro 2개, Wild 2개를 뽑는다. 슬라이더는 기본값
+2. 기타가 앞에 있고 보컬이 반쯤 묻히는 쪽을 고른다
+3. 고른 모델에서 기이함만 낮게/높게 한 번씩 더 뽑아 비교한다
 
 ---
 
-## 02. 고물 (Antique)
-- **성격**: 기존 원형 버전 보존 (98 BPM).
+## 01. 기내 모드 (제안 제목)
+1:55 / 108 BPM / A Major. 짧은 로파이 인디록 오프닝. 착륙해서 휴대폰을 아직 안 켠 상태.
 
-### [Style of Music]
+### Style
 ```text
-bedroom shoegaze, slowcore, dreamy indie rock, melancholic warm clean 335 electric guitar arpeggios, deep low octave male vocals, unique tension chords, subtle dissonance, nostalgic tape hiss, intimate, 98 BPM
+short lo-fi korean indie rock opener, jangly chorus-drenched clean electric guitar riff that loops like a ringtone, slightly out-of-tune second guitar, dry boxy drum kit played softly with brushes on the verse and sticks on the hook, round warm bass following the root, half-mumbled low male vocal sitting behind the guitars, no synths, cassette tape warmth and slight wow, small room sound, ends abruptly on the last downbeat, 108 BPM
 ```
 
-### [Lyrics & Structure]
+### Lyrics
 ```text
-[Intro - Clean 335 Electric Guitar Arpeggio, Subtle Spring Reverb, 98 BPM]
+[Intro - jangly guitar riff alone, 4 bars]
 
-[Verse 1 - Low Muffled Male Vocals, Brush Drums]
+[Verse 1]
+바퀴가 땅에 닿고
+누가 먼저 박수를 쳤어
+창문 덮개를 올렸다 내렸다
+밖은 아직 비 온대
+
+[Hook]
+아직 기내 모드
+아직 기내 모드
+문 열리는 소리
+남의 나라 냄새
+
+[Guitar break - riff with drums]
+
+[Verse 2]
+내 거랑 똑같은 가방이
+벨트 위를 두 바퀴째 돌아
+아무도 안 가져가길래
+그냥 보고 있었어
+
+[Hook]
+아직 기내 모드
+아직 기내 모드
+문 열리는 소리
+남의 나라 냄새
+
+[Outro - riff once more, abrupt stop]
+```
+
+---
+
+## 02. 고물
+3:37 / 98 BPM / 원키 (E 중심). 기존 버전 보존. Suno 재생성은 스케치 비교용으로만.
+
+### Style
+```text
+bedroom shoegaze slowcore ballad, warm clean semi-hollow electric guitar arpeggios with spring reverb, unusual tension chords that resolve late, soft brushed drums, round bass, faint pad underneath, deep low male vocal sung an octave down, almost spoken, intimate and unbothered, light tape hiss, guitars swell on the chorus without getting loud, 98 BPM
+```
+
+### Lyrics (확정본 그대로)
+```text
+[Intro - clean guitar arpeggio]
+
+[Verse]
 나를 닮은 고물아
 코드 뽑아도 웃던 놈아
 새것들 사이에 세워 두면
 넌 제일 먼저 꺼졌지
-
-[Chorus - Warm Shoegaze Guitars, Doubled Low Vocals]
-쓸모로 사랑하면
-다 버려지는 거야
-쓸모가 없어서
-난 너를 오래 썼어
-
-[Verse 2 - Soft Bass, Ambient Pad]
-먼지 쌓인 모서리
-테이프로 감아둔 서랍장
-비가 내리기 시작하는데
-너는 아직 거기 있네
 
 [Chorus]
 쓸모로 사랑하면
@@ -74,108 +82,133 @@ bedroom shoegaze, slowcore, dreamy indie rock, melancholic warm clean 335 electr
 쓸모가 없어서
 난 너를 오래 썼어
 
-[Outro - Fading Guitar Feedback, Slow Brush Drums]
+[Interlude - guitar swell]
+
+[Verse]
+나를 닮은 고물아
+코드 뽑아도 웃던 놈아
+새것들 사이에 세워 두면
+넌 제일 먼저 꺼졌지
+
+[Chorus]
+쓸모로 사랑하면
+다 버려지는 거야
+쓸모가 없어서
+난 너를 오래 썼어
+
+[End - guitar rings out]
 ```
 
 ---
 
-## 03. 초록 불 (Green Light)
-- **성격**: **애니메 코어 / J-Rock 감성의 질주** (125 BPM). 벅차오르는 신스와 시원한 멜로디.
+## 03. 초록 불
+108 BPM / E Major. 앨범에서 애니메 코어 쪽으로 가장 멀리 가는 곡 (대비 1번).
 
-### [Style of Music]
+### Style
 ```text
-anime-core, energetic j-rock indie pop, soaring nostalgic synths, driving distorted electric guitar riffs, punchy melodic bassline, emotional clear male vocals, catchy chorus hook, 125 BPM
+anime-core j-rock pop, bright bouncy 2000s anime opening energy, tight palm-muted electric guitars with a catchy single-note lead riff, sparkling synth bells and a short vocoder phrase, busy melodic bass, fast clean drums with crash accents, low male lead vocal, short japanese hook sung with a held last vowel, english post-chorus chant, glossy but not loud, 108 BPM
 ```
 
-### [Lyrics & Structure]
+### Lyrics (확정본 그대로)
 ```text
-[Intro - Bright Synth Melody, Driving J-Rock Guitar Riff, 125 BPM]
+[Intro - lead guitar riff]
 
-[Verse 1 - Upbeat Rhythmic Male Vocals]
-신호등 깜빡거리고
-발걸음이 먼저 뛰어가
-귓속에선 쿵쿵거리는 소리
-밤공기는 차가운데
+[Hook]
+ねえ 呼んでみて、なまえ なまえ(え—)
+ねえ 間違えて、もっと もっと
 
-[Chorus - Soaring Anime-core Hook, Fast Melodic Beat]
-초록 불이 켜지면
-끝까지 달려볼까
-아무도 없는 길 위로
-숨이 찰 때까지
+[Instrumental]
 
-[Instrumental Break - Melodic Guitar and Synth Duel Solo]
+[Verse 1]
+충전 중인 건 누구였나
+불 꺼진 방에 깜빡이는 거
+대답 없는 건 누구였나
+천천히 숨 쉬는 초록 불
+
+[Post-Chorus]
+say it wrong, say it wrong
+
+[Hook]
+ねえ 呼んでみて、なまえ なまえ(え—)
+ねえ 間違えて、もっと もっと
+ねえ 呼んでみて、なまえ なまえ(え—)
+ねえ 間違えて、もっと もっと
+
+[Instrumental 2]
 
 [Verse 2]
-뒤돌아보지 않고
-골목을 돌아 나가면
-가로등 불빛 아래로
-그림자만 길어지네
+충전 중인 건 누구였나
+불 꺼진 방에 깜빡이는 거
+대답 없는 건 누구였나
+천천히 숨 쉬는 초록 불
 
-[Chorus - Exploding Energy, Vocal Doubles]
-초록 불이 켜지면
-끝까지 달려볼까
-아무도 없는 길 위로
-숨이 찰 때까지
+[Post-Chorus]
+say it wrong, say it wrong
 
-[Outro - Punchy Ending Chord]
+[Break]
+[Build]
+
+[Final Hook]
+ねえ 呼んでみて、なまえ なまえ(え—)
+ねえ 間違えて、もっと もっと
+
+[End]
 ```
 
 ---
 
 ## 04. mOTORIK
-- **성격**: 차분하고 쿨한 베를리너 크라우트록 인스트루먼트 (130 BPM).
+3:52 / 132 BPM / G minor. 연주곡. 선글라스 낀 베를리너: 차분하게 하나씩 쌓는다. 클럽 소리 아님.
 
-### [Style of Music]
+### Style
 ```text
-krautrock, motorik beat, hypnotic steady 8-beat drums, cold minimal clean analog synth pulse, driving bassline, layered atmospheric clean guitars, cool detached berliner mood, instrumental, 130 BPM
+instrumental krautrock, steady motorik 8-beat drums with closed hi-hats and a dry snare, pulsing 16th-note bass on one note, simple cold analog synth sequence, clean rhythm guitar chords added one layer at a time, later a quiet string pad and short brass swells, cool and composed, never aggressive, no drops, no distortion, mid-volume all the way, 132 BPM
 ```
 
-### [Lyrics & Structure]
+### Lyrics
 ```text
 [Instrumental]
-
-[Intro - Hypnotic 8-beat Motorik Drum Groove, Deep Bass Pulse, 130 BPM]
-[Layer 1 - Minimal Analog Synth Sequence Filters In]
-[Layer 2 - Cold Clean Rhythmic Guitar Chords Add Texture]
-[Layer 3 - Atmospheric Reverb Guitars Build]
-[Steady Peak - Relentless Hypnotic Drive, Cool Detached Energy]
-[Outro - Layer by Layer Stripping Down to Pure Motorik Pulse]
+[Intro - bass pulse and synth sequence]
+[Drums enter]
+[Clean guitar layer]
+[Strings layer]
+[Brass swells, peak stays controlled]
+[Layers drop out one by one]
+[End on bass pulse]
 ```
 
 ---
 
-## 05. 피아노 (Interlude)
-- **성격**: 펠트 피아노 독주 (자유 박, A면 끝).
+## 05. Interlude (피아노)
+1:30 / 자유 박. 직접 친 피아노를 손보는 곡이라 Suno는 분위기 참고용만.
 
-### [Style of Music]
+### Style
 ```text
-intimate solo piano, felt upright piano, melancholic classical melody, quiet room reverb, pedal noise, emotional resting pause, no other instruments, instrumental, seamless
+solo felt upright piano, slow rubato, quiet room, audible pedal and hammer noise, simple melancholic melody over open chords, close mic, no other instruments
 ```
 
-### [Lyrics & Structure]
+### Lyrics
 ```text
 [Instrumental]
-
-[Intro - Quiet Solo Felt Upright Piano Enters after Motorik Fade]
-[Movement - Melancholic Classical Chord Progressions, Pedal Breathing]
-[Outro - Fading Soft Piano Resonance, Silence for Flipping Vinyl Side A to B]
+[Solo piano]
+[Fade into silence]
 ```
 
 ---
 
 ## 06. 웃돈
-- **성격**: 6/8박자 베드룸 드림팝 (70 BPM, Side B 시작).
+6/8 / 70 BPM / D Major. 조용한 벌스에서 마지막 후렴의 기타 벽까지.
 
-### [Style of Music]
+### Style
 ```text
-6/8 dreampop, slowcore, building shoegaze guitars, dynamic contrast, quiet verse to massive emotional wall of sound, nonchalant yet aching low male vocals, 70 BPM
+6/8 slow dream pop that builds into shoegaze, warm organ and clean electric guitar intro, soft drums in 6/8, low unbothered male vocal, quiet third verse, rough noisy bridge, final chorus is the loudest wall of reverb guitars, long guitar solo outro, 70 BPM
 ```
 
-### [Lyrics & Structure]
+### Lyrics (확정본 그대로)
 ```text
-[Intro - Warm Organ, Clean Electric Guitar, 6/8 Time Signature, 70 BPM]
+[Intro - organ and clean guitar]
 
-[Verse 1 - Calm Low Male Vocals]
+[Verse 1]
 웃돈 주고 너를 만났어
 제일 좋은 자리였대
 신발 끈을 두 번 맸어
@@ -187,120 +220,117 @@ intimate solo piano, felt upright piano, melancholic classical melody, quiet roo
 나도 따라 입을 벌렸어
 타이밍은 맞았어
 
-[Chorus - Massive 6/8 Dreampop Swell, Distorted Guitars]
+[Chorus]
 이렇게 시끄러운데
 하나도 안 울려
 어쩌지
 어쩌지
 
-[Verse 3 - Quiet and Muffled]
+[Verse 3 - quiet]
 아직 어리대
 그 말 들을 때마다
 글씨 날아간 영수증 같아
 
-[Chorus - Maximum Wall of Sound, Roaring Reverb]
+[Bridge - rough, noisy]
+더럽고 역겹고 시끄러운
+그런 하루를 보내자
+니가 말한 적 없던 그 거짓말에
+내 몸은 얼얼해졌어
+
+[Final Chorus - loudest]
 이렇게 시끄러운데
 하나도 안 울려
 어쩌지
 어쩌지
 
-[Outro - Long Soaring Guitar Solo in Reverb, Fading Away]
+[Outro - long guitar solo]
 ```
 
 ---
 
-## 07. 허니 (Honey)
-- **성격**: 기쿠하시 스타일의 나른한 베드룸 팝 (92 BPM). 달콤하고 쓸쓸한 멜로디.
+## 07. 남의 고양이 (제안 제목)
+2:15 / 92 BPM / C Major. 나른한 베드룸 팝. 빌린 방 창틀에 오는 아랫집 고양이.
 
-### [Style of Music]
+### Style
 ```text
-lo-fi bedroom pop, jangly indie, sweet melancholic clean electric guitar melody, warm vintage rhodes, lazy drums, soft intimate male vocals, dreamy nostalgic vibe, 92 BPM
+lazy lo-fi bedroom pop, sweet slightly detuned clean electric guitar melody, soft vintage electric piano chords, slow loose drums with a sleepy swing, warm upright-like bass, low gentle male vocal close to the mic, sung almost to himself, small apartment room sound, short and unhurried, 92 BPM
 ```
 
-### [Lyrics & Structure]
+### Lyrics
 ```text
-[Intro - Sweet Clean Guitar Licks, Soft Mellow Beat, 92 BPM]
+[Intro - guitar melody and electric piano]
 
-[Verse 1 - Soft Whispering Male Vocals]
-식탁 위에 꿀단지 하나
-굳어버린 설탕 가루
-커피 한 모금 마시고
-창문만 멍하니 보네
+[Verse 1]
+빌린 방 창틀에
+아랫집 고양이가 와
+이름을 몰라서
+아무렇게나 불렀어
 
-[Chorus - Dreamy Melancholic Hook]
-허니, 별일은 없고
-오늘도 그냥 지나가네
-특별한 건 하나 없는데
-왜 이렇게 달콤할까
-
-[Verse 2 - Gentle Bass, Rhodes Keys]
-오래된 노래를 틀고
-먼지 날리는 오후
-전화기는 조용한데
-기분은 나쁘지 않네
+[Verse 2]
+우유는 주면 안 된대
+찾아보고 알았어
+빵 껍질을 내밀었더니
+냄새만 맡고 가
 
 [Chorus]
-허니, 별일은 없고
-오늘도 그냥 지나가네
-특별한 건 하나 없는데
-왜 이렇게 달콤할까
+또 오면 문 열어 둘게
+안 오면 그냥 닫고
+꼬리 끝만
+커튼 사이로
 
-[Outro - Sweet Guitar Fadeout]
+[Guitar solo - short, lazy]
+
+[Verse 3 - quieter]
+가방 싸는 날 아침에
+창틀에 털이 몇 가닥
+떼어 내려다
+말았어
+
+[Chorus]
+또 오면 문 열어 둘게
+안 오면 그냥 닫고
+꼬리 끝만
+커튼 사이로
+
+[Outro - guitar melody fades]
 ```
 
 ---
 
-## 08. 대교 (Bridge)
-- **성격**: 벅차오르는 슈게이즈 / 드림팝 기타 벽 (105 BPM, 과격한 노이즈 없는 낭만적 상승).
+## 08. 대교
+3:30 / 105 BPM. 연주곡. 따뜻하게 올라가는 기타 벽. 앨범의 가장 큰 소리.
 
-### [Style of Music]
+### Style
 ```text
-uplifting shoegaze, soaring dreampop crescendo, massive warm wall of fuzz guitars, lush atmospheric reverb, emotional driving drums, triumphant nostalgic indie rock, no harsh noise, 105 BPM
+instrumental dream pop building into warm shoegaze, clean guitar arpeggio intro, steady mid-tempo drums, layers of fuzzy reverb guitars stacking wide, melody stays clear above the wall, big but warm, no harsh noise, no screaming, slow decay into quiet guitar feedback, 105 BPM
 ```
 
-### [Lyrics & Structure]
+### Lyrics
 ```text
-[Intro - Warm Distorted Guitar Arpeggio, Steady Drums, 105 BPM]
-[Build - Layered Soaring Guitars Swell into Wide Stereo Field]
-[Peak - Magnificent Wall of Sound, Harmonious Fuzzy Guitars and Gentle Synths]
-[Emotional Climax - Crashing Cymbals, Beautiful Melodic Reverb Decay]
-[Outro - Soft Guitar Feedback Melting Away into Quiet Night]
+[Instrumental]
+[Intro - clean guitar arpeggio]
+[Build - guitars stack]
+[Peak - warm wall of guitars]
+[Decay - feedback fades]
 ```
 
 ---
 
 ## 09. High Flight
-- **성격**: 어쿠스틱 로파이 팝 (82 BPM, 툭 털어내는 위트와 퇴장).
+연주곡 + 끝에 옆방 TV처럼 묻힌 낭독과 화면조정 비프음. 낭독은 본인 또는 낮은 목소리 지인이 녹음한다 (Suno 목소리 안 씀).
 
-### [Style of Music]
+### Style
 ```text
-intimate acoustic indie, chamber dreampop, gentle acoustic guitar strum, upright felt piano, witty melancholy male spoken-singing, dawn mist, realistic field recording, 82 BPM
+instrumental, gentle late-night french analog pop feel, soft electric piano and clean guitar, brushed drums, warm bass, a little tape wobble, calm and slightly witty, ends with distant muffled old tv sound and a long test-tone beep
 ```
 
-### [Lyrics & Structure]
+### Lyrics
 ```text
-[Intro - Gentle Acoustic Guitar Strum, Warm Upright Piano, 82 BPM]
-
-[Verse 1 - Witty Calm Male Vocals]
-배터리 삼 퍼센트.
-가로등 탁 꺼졌다.
-입김 나오네.
-노란 트램 저기서 온다.
-철길 긁으면서.
-
-[Verse 2]
-어디 갈 건데.
-몰라. 일단 타자.
-주머니 뒤지니까 동전 세 개.
-충분해.
-
-[Chorus / Outro]
-데이터 로밍 켜둔 채로
-밤새 걸었네.
-아침 공기 존나 차갑다.
-근데 기분 나쁘진 않아.
-
-[Action - Earphone Unplug Click, Music Stops]
-[Field Recording - Morning Tram Rail Sound in Mist, Silence]
+[Instrumental]
+[Main theme]
+[Theme repeats softer]
+[Music thins out]
+[Distant old TV sound]
+[Test tone beep]
+[End]
 ```
-EOF
